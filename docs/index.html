@@ -1213,7 +1213,7 @@ function quality(list){
 V.dfa=()=>{
  const ra=role==='ra',sf=ra?(F.dsup||''):mySup,tb=F.db||'',b=BK.includes(tb)?tb:'',qv=norm(F.dq),Q=quality(Object.values(S.dfas));
  const base=Object.values(S.dfas).filter(x=>!sf||x.sup===sf),pick=k=>base.filter(x=>k==='fix'?Q.has(x.id):!k||inB(x,k));
- const all=pick(tb).filter(x=>!qv||norm([x.name,x.phone,x.code,x.mpos,...BK.map(q=>val(x,q,'phone')),sname(x.sup)].join(' ')).includes(qv)).sort((p,q)=>(p.name||'').localeCompare(q.name||'')),N=F.dn||40,a=all.slice(0,N);
+ const all=pick(tb).filter(x=>!qv||norm([x.name,x.phone,x.code,x.mpos,...BK.flatMap(q=>[val(x,q,'phone'),val(x,q,'r1')]),sname(x.sup)].join(' ')).includes(qv)).sort((p,q)=>(p.name||'').localeCompare(q.name||'')),N=F.dn||40,a=all.slice(0,N);
  const tue=nextTue(today()),g21=next21(today());
  const cf=(b,d,l)=>`<li><div><strong>${l}</strong><small>Extraction par le RA le ${fdate(d)}</small></div>${confirmed(b,d,mySup)?'<span class="pill">Confirmée</span>':`<button class="btn sm sec" data-confirm="${esc(confKey(b,d,mySup))}">Ma base est à jour</button>`}</li>`;
  const tags=x=>`<span class="bt">${BK.map(q=>`<i class="${inB(x,q)?'on':''}">${BN[q]}</i>`).join('')}</span>`,iss=x=>Q.has(x.id)?`<small class="isz">${Q.get(x.id).map(esc).join('<br>')}</small>`:'';
@@ -1223,8 +1223,8 @@ V.dfa=()=>{
  return`<div class="wrap"><div class="tools"><button class="btn" id="dadd">+ Ajouter un DFA</button><button class="btn sec" id="dimp">Importer un fichier</button><input id="dq" type="search" placeholder="Nom, username, numéro…" value="${esc(F.dq||'')}" aria-label="Rechercher un DFA" style="flex:1 1 200px">${ra?supSel('dsup',sf,true):''}</div>
  <div class="chips" style="margin-bottom:10px">${[['','Toutes'],['m','Mensuelle'],['c','Cashback'],['t','Tracking'],['fix','À corriger']].map(([k,l])=>`<button data-dbs="${k}" class="${tb===k?'on':''}" aria-pressed="${tb===k}">${l} (${pick(k).length})</button>`).join('')}</div>
  <p class="meta" style="margin:0 0 14px">${b?`Vous êtes dans la base ${BN[b].toLowerCase()} : vos modifications ne changent que cette base.`:'Vos modifications s’appliquent à toutes les bases de l’agent. Choisissez une base pour ne changer qu’elle.'}</p>
- ${!a.length?none:innerWidth<=860?`<ul class="dfl">${a.map(x=>`<li><div class="dfh"><strong>${v(x,'name')}</strong><span class="pill off">${v(x,'chan')||'DFA'}</span></div><dl class="dfi"><dt>Username</dt><dd><strong>${esc(x.code)||'à compléter'}</strong></dd><dt>N° MoMo</dt><dd>${v(x,'phone')}${wa(x)}</dd><dt>N° MPOS</dt><dd>${v(x,'mpos')||'aucun'}</dd>${ra?`<dt>Zone</dt><dd>${esc(sname(x.sup))}</dd>`:''}</dl>${tags(x)}${iss(x)}<div class="dfa">${acts(x)}</div></li>`).join('')}</ul>`
-  :`<div class="scroll"><table><thead><tr><th>Agent</th><th>Username</th>${ra?'<th>Zone</th>':''}<th>Canal</th><th>N° MoMo</th><th>N° MPOS</th><th>Bases</th><th></th></tr></thead><tbody>${a.map(x=>`<tr><td><strong>${v(x,'name')}</strong>${iss(x)}</td><td style="overflow-wrap:anywhere">${esc(x.code)}</td>${ra?`<td>${esc(sname(x.sup))}</td>`:''}<td>${v(x,'chan')||'DFA'}</td><td style="white-space:nowrap">${v(x,'phone')}<small>${wa(x)}</small></td><td style="white-space:nowrap">${v(x,'mpos')}</td><td>${tags(x)}</td><td><div class="dfa">${acts(x)}</div></td></tr>`).join('')}</tbody></table></div>`}
+ ${!a.length?none:innerWidth<=860?`<ul class="dfl">${a.map(x=>`<li><div class="dfh"><strong>${v(x,'name')}</strong><span class="pill off">${v(x,'chan')||'DFA'}</span></div><dl class="dfi"><dt>Username</dt><dd><strong>${esc(x.code)||'à compléter'}</strong></dd><dt>N° MoMo</dt><dd>${v(x,'phone')}${wa(x)}</dd><dt>N° P2P</dt><dd>${v(x,'r1')||v(x,'phone')}</dd>${ra?`<dt>Zone</dt><dd>${esc(sname(x.sup))}</dd>`:''}</dl>${tags(x)}${iss(x)}<div class="dfa">${acts(x)}</div></li>`).join('')}</ul>`
+  :`<div class="scroll"><table><thead><tr><th>Agent</th><th>Username</th>${ra?'<th>Zone</th>':''}<th>Canal</th><th>N° MoMo</th><th>N° P2P</th><th>Bases</th><th></th></tr></thead><tbody>${a.map(x=>`<tr><td><strong>${v(x,'name')}</strong>${iss(x)}</td><td style="overflow-wrap:anywhere">${esc(x.code)}</td>${ra?`<td>${esc(sname(x.sup))}</td>`:''}<td>${v(x,'chan')||'DFA'}</td><td style="white-space:nowrap">${v(x,'phone')}<small>${wa(x)}</small></td><td style="white-space:nowrap">${v(x,'r1')||v(x,'phone')}</td><td>${tags(x)}</td><td><div class="dfa">${acts(x)}</div></td></tr>`).join('')}</tbody></table></div>`}
  ${all.length>N?`<p style="margin-top:12px"><button class="btn sec" id="dmore">Afficher ${Math.min(40,all.length-N)} de plus sur ${all.length-N}</button></p>`:''}
  ${ra?'':`<section class="card" style="margin-top:18px"><h2>Mes bases avant extraction</h2><p class="meta">Vérifiez chaque base, corrigez ce qui est signalé, puis confirmez.</p><ul class="list cfl">${cf('hebdo',tue,'Cashback et tracking')}${cf('globale',g21,'Base mensuelle')}</ul></section>`}
  <p style="margin-top:16px"><button class="btn sec" id="dcsv">Copier la liste</button></p></div>`;
@@ -1232,7 +1232,7 @@ V.dfa=()=>{
 /* ---------- import : fichier officiel à 17 colonnes, ou simple liste ---------- */
 const OFF=['AGENT_NAME*','USERNAME*','MOMO_MSISDN*','DEALER*','REGION*','DEPARTEMENT*','COMMUNE*','ENTERPRISE_NAME*','REAL_CHANNEL*','SUP DFA*','SUP DFA MOMO_MSISDN*','TSS*','P2P DORMANT REACTIVATION MSISDN1*','P2P DORMANT REACTIVATION MSISDN2*','NUMERO MPOS*','IMEI1*|(15 chiffres normalement)','IMEI2*|(15 chiffres normalement)'];
 const sq=v=>String(v??'').replace(/\s+/g,' ').trim(),telF=v=>{const d=dig(v);return d.length===13&&d.startsWith('229')?d.slice(3):d};
-const HD=[['mpos',/mpos/],['code',/user ?name|code|tracking|^id\b|identifiant|matricule/],['sup',/superviseur|^sup\b|^zone|commune/],['chan',/channel|canal/],['phone',/momo|tel|phone|numero|contact|whatsapp|n°\s*(dfa|agent)/],['name',/nom|prenom|dfa|agent/]];
+const HD=[['mpos',/mpos/],['r1',/p2p/],['code',/user ?name|code|tracking|^id\b|identifiant|matricule/],['sup',/superviseur|^sup\b|^zone|commune/],['chan',/channel|canal/],['phone',/momo|tel|phone|numero|contact|whatsapp|n°\s*(dfa|agent)/],['name',/nom|prenom|dfa|agent/]];
 const splitT=t=>{const L=t.split(/\r?\n/).filter(x=>x.trim());const sep=[/\t/,/;/,/,/,/\s{2,}|\s[-–:|]\s/].find(s=>L.filter(l=>s.test(l)).length>=L.length/2);return L.map(l=>{const c=(sep?l.split(sep):[l]).map(x=>x.trim().replace(/^"|"$/g,''));if(c.length===1){const m=l.match(/(\+?[\d][\d\s.-]{7,}\d)/);if(m)return[l.replace(m[0],' ').replace(/^[\s\d.)-]+|[\s:,-]+$/g,'').trim(),m[0]]}return c})};
 const mkUser=nm=>{const w=nm.split(' ').map(q=>q.charAt(0).toUpperCase()+q.slice(1).toLowerCase());return w.length>1?w[1]+'.'+w[0]:w[0]||''};
 /* renvoie les fiches à écrire : nouvelles, modifiées ; et ce qui est laissé de côté */
@@ -1245,7 +1245,7 @@ function readRows(rows,sup,bs){
   let map=null,h=-1;const T=rows.map(r=>r.map(c=>typeof c==='number'?dig(c):sq(c)));
   for(let i=0;i<Math.min(8,T.length)&&!map;i++){if(T[i].some(isTel))break;const m={};T[i].forEach((c,j)=>{const n=norm(c),k=n&&HD.find(([k,re])=>re.test(n)&&!(k in m))?.[0];if(k)m[k]=j;else if(/^(pre)?noms?\b/.test(n)&&'name'in m)m.first=j});if('name'in m&&'phone'in m){map=m;h=i}}
   L=T.slice(h+1).map(r=>{const g=k=>map&&k in map?r[map[k]]||'':'';let x,z='';
-   if(map){x={name:[g('name'),g('first')].filter(Boolean).join(' '),phone:telN(g('phone')),code:g('code'),chan:g('chan').toUpperCase()||'DFA',mpos:g('mpos')?telN(g('mpos')):''};z=g('sup')}
+   if(map){x={name:[g('name'),g('first')].filter(Boolean).join(' '),phone:telN(g('phone')),code:g('code'),chan:g('chan').toUpperCase()||'DFA',mpos:g('mpos')?telN(g('mpos')):'',...(g('r1')?{r1:telN(g('r1')),r2:telN(g('r1'))}:{})};z=g('sup')}
    else{const t=r.filter(isTel),w=r.filter(c=>c&&!isTel(c)&&!/^\d{1,4}[.)]?$/.test(c)),nm=w.find(c=>!/\d/.test(c))||w[0]||'';x={name:nm,phone:telN(t[0]),code:w.find(c=>c!==nm&&/[\d.]/.test(c))||'',chan:'DFA',mpos:t[1]?telN(t[1]):''}}
    return{z:(role==='ra'&&z&&sups().find(q=>norm(q.zone)===norm(z)))||BASE.sups[sup]||{id:sup},raw:r,x}});
  }
@@ -1295,31 +1295,32 @@ function dfaNum(x){
   const p=telN(o.phone);if(!okT(p))return toast('Numéro invalide : il faut 10 chiffres commençant par 01.');const old=val(x,b,'phone');if(p===old&&!b&&!BK.some(q=>x.ov?.[q]?.phone))return;
   const ch={phone:p};for(const f of['r1','r2'])if(val(x,b,f)===old||!val(x,b,f))ch[f]=p;
   put('dfas',x.id,{...setVals(x,b,ch),hist:[...(x.hist||[]),{phone:old,until:today(),...(b?{b}:{})}]});toast('Numéro changé, l’ancien est gardé dans l’historique');
- },{intro:`Numéro actuel : ${val(x,b,'phone')||'aucun'}. ${b?'Seule la base '+BN[b].toLowerCase()+' change.':'Le nouveau numéro s’applique à toutes ses bases.'}`});
+ },{intro:`Numéro actuel : ${val(x,b,'phone')||'aucun'}. ${b?'Seule la base '+BN[b].toLowerCase()+' change.':'Le nouveau numéro s’applique à toutes ses bases.'} Le numéro P2P change aussi s’il était le même.`});
 }
 function dfaForm(x){
  const ra=role==='ra',b=x&&BK.includes(F.db)?F.db:'';
- const f=[['code',x?'Username':'Username (vide : Prénom.Nom)','text',0,x?1:0],['nom','Nom','text',0,1],['pre','Prénom','text'],['phone','Numéro MoMo','tel',0,1],['mpos','Numéro MPOS','tel']],main=f.length;
+ const f=[['code',x?'Username':'Username (vide : Prénom.Nom)','text',0,x?1:0],['nom','Nom','text',0,1],['pre','Prénom','text'],['phone','Numéro MoMo','tel',0,1],['r1','Numéro P2P','tel']],main=f.length;
  if(ra&&!b)f.push(['sup','Superviseur','select',supOpts(),1]);
- f.push(['chan','Canal','select',[['DFA','DFA'],['POS','POS']]],['r1','Réactivation, numéro 1','tel'],['r2','Réactivation, numéro 2','tel'],['i1','IMEI 1 (15 chiffres)','text'],['i2','IMEI 2 (15 chiffres)','text']);
+ f.push(['chan','Canal','select',[['DFA','DFA'],['POS','POS']]],['mpos','Numéro MPOS','tel'],['i1','IMEI 1 (15 chiffres)','text'],['i2','IMEI 2 (15 chiffres)','text']);
  if(!b)for(const q of BK)f.push(['b_'+q,'Dans la base '+BN[q].toLowerCase()+' ?','select',[['1','Oui'],['','Non']]]);
  const v0=x?Object.fromEntries([...FV,'code','sup'].map(k=>[k,val(x,b,k)])):{chan:'DFA',sup:F.dsup||sups()[0]?.id};for(const q of BK)v0['b_'+q]=!x||inB(x,q)?'1':'';
  const w=sq(v0.name).split(' ');v0.nom=w[0]||'';v0.pre=w.slice(1).join(' ');
  modal(x?(b?'Modifier dans la base '+BN[b].toLowerCase():'Modifier le DFA'):'Nouveau DFA',f,v0,o=>{
-  const c={name:sq(o.nom+' '+o.pre),phone:okT(telN(o.phone))?telN(o.phone):dig(o.phone),chan:o.chan,mpos:o.mpos?(okT(telN(o.mpos))?telN(o.mpos):dig(o.mpos)):'',i1:dig(o.i1),i2:dig(o.i2)},code=sq(o.code);c.r1=o.r1?telN(o.r1):c.phone;c.r2=o.r2?telN(o.r2):c.phone;
-  if(x)for(const k of['r1','r2'])if(o[k]===v0[k]&&v0[k]===v0.phone)c[k]=c.phone;
+  const c={name:sq(o.nom+' '+o.pre),phone:okT(telN(o.phone))?telN(o.phone):dig(o.phone),chan:o.chan,mpos:o.mpos?(okT(telN(o.mpos))?telN(o.mpos):dig(o.mpos)):'',i1:dig(o.i1),i2:dig(o.i2)},code=sq(o.code);c.r1=!o.r1?c.phone:okT(telN(o.r1))?telN(o.r1):dig(o.r1);c.r2=x&&c.r1===v0.r1&&v0.r2?v0.r2:c.r1;
   const B=b?null:Object.fromEntries(BK.filter(q=>o['b_'+q]).map(q=>[q,1]));if(B&&!Object.keys(B).length)return toast('Choisissez au moins une base.');
   if(!x){put('dfas',uid(),{...c,code:code||mkUser(c.name),sup:ra?o.sup:mySup,b:B,ov:{},since:today()});return toast('DFA ajouté')}
   const ch=Object.fromEntries(Object.entries(c).filter(([k,w])=>w!==(k==='name'?sq(v0.name):String(v0[k]??''))));let n=setVals(x,b,ch);
   if(code&&code!==x.code){n.code=code;if(x.code)n.uh=[...(x.uh||[]),{code:x.code,until:today()}]}
   if(B){n.b=B;if(ra)n.sup=o.sup;n=strip(n)}if('phone'in ch)n.hist=[...(x.hist||[]),{phone:v0.phone,until:today(),...(b?{b}:{})}];
   put('dfas',x.id,n);toast('DFA mis à jour');
- },{main,open:!x,moreL:b?'Autres informations : canal, réactivation, IMEI':'Autres informations : canal, réactivation, IMEI, bases',intro:[b?'Seule la base '+BN[b].toLowerCase()+' change, sauf le username, qui est le même partout.':'',x?.uh?.length?'Anciens usernames : '+x.uh.map(h=>h.code+' (jusqu’au '+fday(h.until)+')').join(', ')+'.':'',x?.hist?.length?'Anciens numéros : '+x.hist.map(h=>h.phone+' (jusqu’au '+fday(h.until)+')').join(', ')+'.':''].filter(Boolean).join(' ')});
+ },{main,open:!x,moreL:b?'Autres informations : canal, MPOS, IMEI':'Autres informations : canal, MPOS, IMEI, bases',intro:[b?'Seule la base '+BN[b].toLowerCase()+' change, sauf le username, qui est le même partout.':'',x?.uh?.length?'Anciens usernames : '+x.uh.map(h=>h.code+' (jusqu’au '+fday(h.until)+')').join(', ')+'.':'',x?.hist?.length?'Anciens numéros : '+x.hist.map(h=>h.phone+' (jusqu’au '+fday(h.until)+')').join(', ')+'.':''].filter(Boolean).join(' ')});
  /* repères pendant la saisie, sans bloquer */
  const hint=(id,t)=>{const l=$(id).closest('label');let e=l.querySelector('small');if(!e){e=document.createElement('small');e.className='isz';e.setAttribute('aria-live','polite');l.appendChild(e)}e.textContent=t};
  $('m_code').autocapitalize='off';$('m_code').autocomplete='off';$('m_code').spellcheck=false;
  $('m_code').oninput=()=>{const c=sq($('m_code').value).toLowerCase(),y=c&&Object.values(S.dfas).find(q=>q.id!==x?.id&&(q.code||'').toLowerCase()===c);hint('m_code',y?'Déjà utilisé par '+y.name+'.':/\s/.test(c)?'Un username ne contient pas d’espace.':'')};
- for(const k of['phone','mpos'])$('m_'+k).onchange=()=>{const v=$('m_'+k).value.trim();hint('m_'+k,v&&!okT(telN(v))?'Il faut 10 chiffres commençant par 01.':'')};
+ /* le P2P suit le MoMo tant qu'ils étaient identiques, et cela se voit */
+ let suit=!x||!v0.r1||v0.r1===v0.phone;$('m_r1').oninput=()=>{suit=false};$('m_phone').oninput=()=>{if(suit){$('m_r1').value=$('m_phone').value;hint('m_r1','Même numéro que le MoMo. Changez-le s’il est différent.')}};
+ for(const k of['phone','r1','mpos'])$('m_'+k).onchange=()=>{const v=$('m_'+k).value.trim();hint('m_'+k,v&&!okT(telN(v))?'Il faut 10 chiffres commençant par 01.':'')};
 }
 /* ---------- exports au format officiel ---------- */
 const BASES={cashback:{k:'c',l:'Base cashback',when:'hebdo'},tracking:{k:'t',l:'Base tracking',when:'hebdo'},globale:{k:'m',l:'Base mensuelle',when:'globale'}};
@@ -1722,7 +1723,7 @@ document.addEventListener('click',async e=>{
  if(el.id==='kadd')return kpiForm();
  if(el.id==='dimp')return impForm();
  if(el.id==='dadd')return dfaForm();
- if(el.id==='dcsv'){const ra=role==='ra',b=BK.includes(F.db)?F.db:'',a=Object.values(S.dfas).filter(x=>(ra?(!F.dsup||x.sup===F.dsup):x.sup===mySup)&&(!b||inB(x,b)));return copy([['Nom','Username','Zone','Canal','N° MoMo','N° MPOS','Bases'],...a.map(x=>[val(x,b,'name'),x.code,sname(x.sup),val(x,b,'chan'),val(x,b,'phone'),val(x,b,'mpos'),BK.filter(q=>inB(x,q)).map(q=>BN[q]).join(' + ')])].map(r=>r.join('\t')).join('\n'),a.length+' lignes copiées : collez dans Excel')}
+ if(el.id==='dcsv'){const ra=role==='ra',b=BK.includes(F.db)?F.db:'',a=Object.values(S.dfas).filter(x=>(ra?(!F.dsup||x.sup===F.dsup):x.sup===mySup)&&(!b||inB(x,b)));return copy([['Nom','Username','Zone','Canal','N° MoMo','N° P2P','N° MPOS','Bases'],...a.map(x=>[val(x,b,'name'),x.code,sname(x.sup),val(x,b,'chan'),val(x,b,'phone'),val(x,b,'r1')||val(x,b,'phone'),val(x,b,'mpos'),BK.filter(q=>inB(x,q)).map(q=>BN[q]).join(' + ')])].map(r=>r.join('\t')).join('\n'),a.length+' lignes copiées : collez dans Excel')}
  if('dbs'in d){F.db=d.dbs;F.dn=0;return render(true)}
  if(el.id==='dmore'){F.dn=(F.dn||40)+40;return render(true)}
  if(d.dgo){F.db=d.dgo;F.dsup='';if(view==='dfa')render(true);return}
