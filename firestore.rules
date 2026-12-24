@@ -12,11 +12,12 @@ service cloud.firestore {
     // Tout est fermé, sauf pour le responsable
     match /{document=**} { allow read, write: if ra(); }
 
-    // Demande d'accès d'un superviseur : son code, rien d'autre
+    // Demande d'accès d'un superviseur : son code et l'adresse de son propre compte
     match /desk/{u} {
       allow read, delete: if moi(u);
-      allow create, update: if moi(u) && request.resource.data.keys().hasOnly(['code', 'at'])
-        && request.resource.data.code is string && request.resource.data.code.size() == 6;
+      allow create, update: if moi(u) && request.resource.data.keys().hasOnly(['code', 'mail', 'at'])
+        && request.resource.data.code is string && request.resource.data.code.size() == 6
+        && request.resource.data.mail == request.auth.token.email.lower();
     }
     // Ce que le superviseur saisit, une fois son compte relié
     match /desk/{u}/d/{k} { allow read: if moi(u); allow write: if moi(u) && relie(u); }
