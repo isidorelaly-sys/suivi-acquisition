@@ -353,6 +353,15 @@ dialog:not(.more) form>h2{background:radial-gradient(120% 260% at 80% -60%,#1f9a
 @media(min-width:861px){.ha dl div{display:block}.ha dt{color:inherit;opacity:.85}.ha dd{font-size:21px;line-height:1.25}}
 @media(max-width:860px){.card:has(>.tl)>div:last-child{grid-column:1/-1!important}.card[data-kpi]>.pill.off{display:none}}
 @media(min-width:861px) and (max-width:1280px){:is(.r444,.r543)>:last-child:nth-child(odd){grid-column:1/-1!important}}
+.mkc{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border-radius:18px;background:light-dark(#e2f3e8,#17402a);color:light-dark(#073b20,#d9f5e4);font-weight:600;font-size:16px}
+.mkl,.mkz p{margin:0;display:flex;flex-wrap:wrap;gap:8px}.mkz{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.mkz b,.mkh{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:15px}.mkh{margin:18px 0 6px;font-size:17px}
+.mk .mkl .mkc,.mkw .now .mkc{background:var(--g);color:var(--on)}.mk>.meta{margin:12px 0 0}.mk0{margin:6px 0;color:var(--mut)}
+.mkw{list-style:none;margin:0;padding:0;display:grid;gap:10px}.mkw li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shd,0 1px 6px rgba(5,42,23,.08))}.mkw .now{outline:2px solid light-dark(#0b8a43,#35c274)}
+.mkd{text-align:center;display:grid}.mkd span{font-size:14px;color:var(--mut)}.mkd b{font-size:28px;line-height:1.1}.mkd em{font-style:normal;font-size:12px;font-weight:600;color:light-dark(#0b7a3b,#5fd894)}
+.mkn{display:flex;align-items:center;gap:10px;margin:14px 0}.mkn h2{flex:1;margin:0;justify-content:center;text-align:center}.mkn h2::before{display:none!important}.mkn .btn{min-width:46px;font-size:22px;padding:4px 12px}
+.mkm{list-style:none;margin:0;padding:4px 14px;background:var(--card);border-radius:16px;box-shadow:var(--shd,0 1px 6px rgba(5,42,23,.08))}.mkm li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.mkm li:last-child{border:0}.mkm.ed li{grid-template-columns:minmax(0,1fr) auto}.mkm small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}.mkm p{margin:0;display:flex;flex-wrap:wrap;gap:6px}.mkm p span{min-width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:light-dark(#e2f3e8,#17402a);font-weight:600}.mkm p .old{opacity:.6}.mkm p .now{background:var(--g);color:var(--on)}
+.mkx summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}.hd>.mk{grid-column:1/-1}
+@media(max-width:600px){.mkw li{grid-template-columns:62px minmax(0,1fr)}.mkw li>.btn{grid-column:2;justify-self:start}.mkm li{grid-template-columns:minmax(0,1fr);gap:8px}.mkd em{font-size:11px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -472,7 +481,7 @@ function shares(B,sid){
 function project(B,sid){
  const o=blank(),mine=c=>{for(const[k,x]of Object.entries(B[c]))if(x.sup===sid)o[c][k]=x};
  const s=B.sups[sid];if(!s)return o;const{code,self,...pub}=s;o.sups[sid]=pub;
- if(B.cfg.main){const{zone,kpis,deadline,sunday,stockMin,color,logo,raPhone}=B.cfg.main;o.cfg.main=JSON.parse(JSON.stringify({id:'main',zone,kpis:(kpis||KPI0).filter(k=>!k.hidden),deadline,sunday,stockMin,color,logo,raPhone}))}
+ if(B.cfg.main){const{zone,kpis,deadline,sunday,stockMin,color,logo,raPhone,mk}=B.cfg.main;o.cfg.main=JSON.parse(JSON.stringify({id:'main',zone,kpis:(kpis||KPI0).filter(k=>!k.hidden),deadline,sunday,stockMin,color,logo,raPhone,mk:mk&&mk.filter(x=>zMatch(x.z,s.zone))}))}
  ['objectives','reports','dfas','alerts','pfol','mact','todo'].forEach(mine);
  for(const[k,x]of Object.entries(shares(B,sid)))o.share[k]={...x,id:k};
  for(const[k,x]of Object.entries(B.stock))if(x.sup===sid&&x.type!=='entree')o.stock[k]=x;
@@ -895,6 +904,39 @@ function insight(c,D){
  return`<section class="ins ${D.has&&D.gp!=null?tone(D.gp):''}"><div><h1>${D.has&&D.any?`${pc(D.g)} de l’objectif, ${D.verdict.charAt(0).toLowerCase()+D.verdict.slice(1)}`:D.verdict}</h1><p>${w||`${fmonth(c.m).replace(/^./,q=>q.toUpperCase())}.`}</p></div><dl><div><dt>Rapports du jour</dt><dd>${c.ids.length>1?n+'/'+c.ids.length:n?'Reçu':'Attendu'}</dd></div><div><dt>Jours restants</dt><dd>${D.cur?left:0}</dd></div></dl></section>`;
 }
 const ecartTile=(c,D)=>tile('Écart jour par jour',D.one?`${esc(D.one.l)}, réalisé moins objectif du jour`:'Moyenne des indicateurs, en points de l’objectif du mois',D.any?viz('ecart'):'<p class="empty">Aucun rapport ce mois-ci.</p>','b');
+/* ---------- jours de marché ----------
+   c = tous les combien de jours (4 ou 7), d = un jour de marché connu. Relevés du 26/10 au 01/11 et de décembre 2026. */
+const MK0=[['Bantè','Bantè',4,'2026-12-03'],['Gouka','Bantè',4,'2026-12-04'],['Pira','Bantè',7,'2026-12-02'],['Lougba','Bantè',7,'2026-12-02'],['Agoua','Bantè',7,'2026-12-04'],['Okouta-Ossé','Bantè',7,'2026-12-04'],['Akpassi','Bantè',7,'2026-12-06'],
+ ['Savalou','Savalou',4,'2026-12-02'],['Monkpa','Savalou',4,'2026-12-04'],['Kpataba','Savalou',4,'2026-12-05'],['Tchetti','Savalou',7,'2026-12-07'],['Lahotan','Savalou',7,'2026-12-08'],['Konkondji','Savalou',7,'2026-12-02'],['Ottola','Savalou',7,'2026-12-04'],['Djaloukou','Savalou',7,'2026-12-04'],['Doumè','Savalou',7,'2026-12-05'],['Gobada','Savalou',7,'2026-12-06'],
+ ['Dassa','Dassa',4,'2026-12-03'],['Paouignan','Dassa',4,'2026-12-05'],['Akofodjoulé','Dassa',4,'2026-12-05'],['Hounkpogon','Dassa',4,'2026-12-05']].map(([n,z,c,d],i)=>({id:'k'+i,n,z,c,d}));
+function zMatch(a,b){a=norm(a);b=norm(b);return!!a&&!!b&&(a.startsWith(b)||b.startsWith(a))}
+const dayN=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const mkOn=(x,d)=>(dayN(d)-dayN(x.d))%x.c===0;
+const mkAll=()=>{const a=S.cfg.main?.mk||MK0;return role==='ra'?a:a.filter(x=>zMatch(x.z,S.sups[mySup]?.zone))};
+const mkDay=d=>mkAll().filter(x=>mkOn(x,d));
+const mkFreq=x=>x.c===7?'Chaque '+pd(x.d).toLocaleDateString('fr-FR',{weekday:'long'}):`Tous les ${x.c} jours`;
+const mkZones=a=>{const z=[...new Set(a.map(x=>x.z))].sort((p,q)=>p.localeCompare(q));return z.map(n=>[n,a.filter(x=>x.z===n)])};
+const mkCol=z=>{const s=sups().find(q=>zMatch(z,q.zone));return s?supCol(s.id):'var(--mut)'};
+const mkChips=(a,d)=>role==='ra'?`<div class="mkz">${mkZones(a).map(([z,l])=>`<div><b><i class="dot" style="background:${mkCol(z)}"></i>${esc(z)}</b><p>${l.map(x=>`<span class="mkc">${esc(x.n)}</span>`).join('')}</p></div>`).join('')}</div>`:`<p class="mkl">${a.map(x=>`<span class="mkc">${esc(x.n)}</span>`).join('')}</p>`;
+function mkCard(){
+ if(!mkAll().length)return'';
+ const t=today(),a=mkDay(t),q=addDays(t,1),b=mkDay(q);let nx=q;for(let i=0;i<14&&!mkDay(nx).length;i++)nx=addDays(nx,1);const nl=mkDay(nx);
+ return`<section class="hc0 mk"><header>${hi(ICO.marches)}<h2>${a.length>1?'Marchés':'Marché'} du jour</h2><a href="#marches">Calendrier</a></header>${a.length?mkChips(a,t):`<p class="mk0">Pas de marché aujourd’hui${role==='ra'?'':' dans votre zone'}.</p>`}<p class="meta">${b.length?'Demain':nl.length?'Prochain marché, '+fdate(nx):''}${nl.length?' : '+(b.length?b:nl).map(x=>esc(x.n)).join(', '):''}</p></section>`;
+}
+function mkText(ds){return`*Marchés, ${role==='ra'?C().zone:sname(mySup)}*\n`+ds.map(d=>{const a=mkDay(d);return`\n*${pd(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}*\n`+(a.length?role==='ra'?mkZones(a).map(([z,l])=>`${z} : ${l.map(x=>x.n).join(', ')}`).join('\n'):a.map(x=>'- '+x.n).join('\n'):'Pas de marché')}).join('\n')}
+const mkSpan=()=>{const m=F.mkt==='mois';if(!m){const w=monday(F.mkd||today());return[0,1,2,3,4,5,6].map(i=>addDays(w,i))}const a=(F.mkd||today()).slice(0,7),n=+mEnd(a).slice(8);return Array.from({length:n},(_,i)=>a+'-'+pad(i+1))};
+V.marches=()=>{
+ const ra=role==='ra',mo=F.mkt==='mois',D=mkSpan(),t=today(),all=mkAll(),lab=mo?fmonth(D[0].slice(0,7)).replace(/^./,q=>q.toUpperCase()):`Du ${fday(D[0])} au ${fday(D[6])}`;
+ const week=`<ol class="mkw">${D.map(d=>{const a=mkDay(d);return`<li class="${d===t?'now':''}"><div class="mkd"><span>${pd(d).toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','')}</span><b>${+d.slice(8)}</b>${d===t?'<em>Aujourd’hui</em>':''}</div><div>${a.length?mkChips(a,d):'<p class="mk0">Pas de marché</p>'}</div>${!ra&&a.length&&d>=t?`<button class="btn sm sec" data-mkp="${d}">Prévoir une action</button>`:''}</li>`}).join('')}</ol>`;
+ const mon=mkZones(all).map(([z,l])=>`<h3 class="mkh"><i class="dot" style="background:${mkCol(z)}"></i>${esc(z)}</h3><ul class="mkm">${l.map(x=>`<li><strong>${esc(x.n)}<small>${mkFreq(x)}</small></strong><p>${D.filter(d=>mkOn(x,d)).map(d=>`<span class="${d===t?'now':d<t?'old':''}">${+d.slice(8)}</span>`).join('')}</p></li>`).join('')}</ul>`).join('');
+ return`<div class="wrap mkp"><div class="tools"><div class="chips"><button data-mkt="" class="${mo?'':'on'}">Semaine</button><button data-mkt="mois" class="${mo?'on':''}">Mois</button></div><input type="date" id="mkd" value="${F.mkd||t}" aria-label="Aller à une date"><button class="btn sec" id="mkcp">Copier pour WhatsApp</button></div>
+ <div class="mkn"><button class="btn sec" data-mkgo="-1" aria-label="${mo?'Mois précédent':'Semaine précédente'}">‹</button><h2>${lab}</h2><button class="btn sec" data-mkgo="1" aria-label="${mo?'Mois suivant':'Semaine suivante'}">›</button></div>${all.length?mo?mon:week:'<p class="empty">Aucun marché enregistré pour votre zone. Votre RA peut les ajouter.</p>'}
+ ${ra?`<details class="mt mkx"><summary>Modifier ou ajouter un marché</summary><p class="meta">Si un jour change, corrigez-le ici : le calendrier se recalcule, aussi chez le superviseur.</p>${mkZones(all).map(([z,l])=>`<h3 class="mkh"><i class="dot" style="background:${mkCol(z)}"></i>${esc(z)}</h3><ul class="mkm ed">${l.map(x=>`<li><strong>${esc(x.n)}<small>${mkFreq(x)}</small></strong><button class="btn sm sec" data-mke="${esc(x.id)}" aria-label="Modifier ${esc(x.n)}">Modifier</button></li>`).join('')}</ul>`).join('')}<p style="margin-top:14px"><button class="btn" data-mke="">Ajouter un marché</button></p></details>`:''}</div>`;
+};
+function mkForm(id){
+ const L=S.cfg.main?.mk||MK0,x=L.find(q=>q.id===id),zs=[...new Set([...sups().map(s=>s.zone),...(x&&!sups().some(s=>zMatch(x.z,s.zone))?[x.z]:[])])].filter(Boolean),save=mk=>put('cfg','main',{...C(),mk});
+ modal(x?'Modifier le marché':'Ajouter un marché',[['n','Nom du marché','text',0,1],['z','Zone','select',zs.map(z=>[z,z])],['c','Revient','select',[['4','Tous les 4 jours'],['5','Tous les 5 jours'],['7','Chaque semaine, le même jour'],['8','Tous les 8 jours'],['14','Toutes les 2 semaines']]],['d','Un jour de marché connu','date',0,1]],x?{...x,z:zs.find(z=>zMatch(z,x.z))||x.z}:{c:7,d:today()},o=>{const n={id:x?.id||uid(),n:o.n,z:o.z,c:+o.c,d:o.d};save(x?L.map(q=>q.id===x.id?n:q):[...L,n]);toast('Calendrier des marchés mis à jour')},{onDelete:x?()=>save(L.filter(q=>q.id!==x.id)):null,delMsg:'Retirer ce marché du calendrier ?'});
+}
 /* ---------- accueil téléphone ---------- */
 const KIC={sim:'M7 3h7l4 4v14H7zM9.500 11h6v7h-6zM12.500 11v7M9.500 14.500h6',comptes:'M10 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 21c0-5 3-6.500 7-6.500s7 1.500 7 6.500M19 8v6M16 11h6',f600:'M4 9h16v4H4zM5.500 13v8h13v-8M12 9v12M12 9C9 9 7 7.500 8 5.500S12 6 12 9zM12 9c3 0 5-1.500 4-3.500S12 6 12 9z',momo:'M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5',app:'M8 2.500h8a1.500 1.500 0 0 1 1.500 1.500v16a1.500 1.500 0 0 1-1.500 1.500H8A1.500 1.500 0 0 1 6.500 20V4A1.500 1.500 0 0 1 8 2.500zM12 7v6M9.500 11l2.500 2.500 2.500-2.500M10.500 18h3'};
 const HIC={cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',fil:'M4 5h16l-6 7v7l-4-2v-5z',warn:'M12 4l9 16H3zM12 10v4M12 17h.01',ok:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6',bolt:'M13 3L5 14h6l-1 7 8-11h-6z',cup:'M7 4h10v5a5 5 0 0 1-10 0zM7 5H4c0 4 1 5 3.500 5.500M17 5h3c0 4-1 5-3.500 5.500M12 14v4M8.500 20h7M10 18h4',go:'M9 5l7 7-7 7',user:'M12 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-5 4-6 8-6s8 1 8 6',ann:'M4 10v4h3l8 5V5L7 10zM18 9c1.500 1.500 1.500 4.500 0 6M7 14l1 6h2'};
@@ -925,7 +967,7 @@ function homeM(c,D,pc0){
  const sel=(ic,h)=>`<label class="hs">${hi(ic)}${h}</label>`;
  const evoS=`<section class="hc0"><header>${hi(ICO.evolution)}<h2>Évolution du mois</h2><a href="#evolution">Détails</a></header>${D.any?`<ul class="hl">${(one?[one]:D.st.slice(0,3)).map((x,i)=>`<li style="--c:${LCOL[one?0:i]}">${esc(sh(x))}</li>`).join('')}${one&&one.obj?'<li class="ob">Objectif</li>':''}</ul>${cumLines(c,D,pc0)}<p class="meta">Réalisé cumulé depuis le 1er du mois.</p>`:'<p class="empty">Les courbes se dessinent dès le premier rapport du soir.</p>'}</section>`,urS=`${ur.length?`<section class="hc0 act hu"><header>${hi(HIC.warn)}<h2>À faire maintenant</h2>${ur.length>2?`<a href="#todo">Voir les ${ur.length}</a>`:''}</header><ul>${ur.slice(0,2).map(x=>`<li><div><strong>${x.t}</strong><small>${x.sub}</small></div>${x.act}</li>`).join('')}</ul></section>`:''}`,qaS=`<section class="hc0"><header>${hi(HIC.bolt)}<h2>Actions rapides</h2><a href="#todo">${nq?`À traiter (${nq})`:'Voir tout'}</a></header><div class="qks">${acts.join('')}</div>${!ra&&raTalk()?`<p style="margin:10px 0 0">${raTalk()}</p>`:''}</section>`,rgS=`${withO.length?`<section class="hc0"><header>${hi(HIC.cup)}<h2>Progression par KPI</h2></header><div class="hr0">${withO.map(x=>{const i=D.st.indexOf(x);return`<button data-fk="${esc(x.k)}" aria-pressed="${c.k===x.k}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" class="tr0"/><circle cx="50" cy="50" r="40" class="tr2" style="stroke:${LCOL[i%5]}" ${arcP(40,0,Math.min(1,x.pct))}/><text x="50" y="58" text-anchor="middle">${pc(x.pct)}</text></svg><span>${esc(sh(x))}</span></button>`}).join('')}</div></section>`:''}`,cards=`<div class="hks${one?' one':''}">${top.map(x=>card(x,D.st.indexOf(x))).join('')}${glob}</div>`,demoB=isOwner&&!D.any&&!D.has?'<button class="btn sec" id="demo">Voir l’application avec un exemple</button>':'';
  if(pc0)return{evoS,urS,qaS,rgS,cards,demoB,alert};
- return`<div class="hm0">${ra?`<div class="hf">${sel(HIC.cal,monthSel('dm',c.m))}${sel(HIC.fil,`<select id="fk" aria-label="Indicateur"><option value="all">Tous les KPI</option>${K(c.m).map(k=>`<option value="${esc(k.k)}"${c.k===k.k?' selected':''}>${esc(sh(k))}</option>`).join('')}</select>`)}</div>${segZone(c)}`:''}${demoB}${cards}${evoS}${alert}${urS}${qaS}${rgS}</div>`;
+ return`<div class="hm0">${ra?`<div class="hf">${sel(HIC.cal,monthSel('dm',c.m))}${sel(HIC.fil,`<select id="fk" aria-label="Indicateur"><option value="all">Tous les KPI</option>${K(c.m).map(k=>`<option value="${esc(k.k)}"${c.k===k.k?' selected':''}>${esc(sh(k))}</option>`).join('')}</select>`)}</div>${segZone(c)}`:''}${demoB}${mkCard()}${cards}${evoS}${alert}${urS}${qaS}${rgS}</div>`;
 }
 /* ---------- accueil ordinateur ---------- */
 /* part de chaque zone dans le réalisé, en moyenne des indicateurs choisis */
@@ -942,7 +984,7 @@ function homeD(c,D){
  const key=`<section class="hc0"><header>${hi('M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c.7.700 1 1.500 1 2.500h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3z')}<h2>Informations clés</h2></header><div class="ky">${info.map(([i,v,l])=>`<div>${hi(i)}<b>${v}</b><span>${l}</span></div>`).join('')}</div></section>`;
  const ss=sups(),wrap=(t,sub,b,cls='')=>tile(t,sub,b,cls);
  const extra=ra?`${wrap('D’où vient l’écart',D.one?`${esc(D.one.l)}, réalisé moins attendu à ce jour`:'Points d’avance ou de retard sur le rythme',gapBars(ss.map(s=>({l:s.zone,v:gapOf([s.id],c.m,c.k)})),D.one?'':' pts'))}${wrap('Autonomie du stock de SIM',`Jours de vente restants. Chez le RA : ${nf(stockRA())} SIM`,coverBars(ss.filter(s=>!c.z||s.id===c.z)))}`:`${pilotT(D)}${wrap('Autonomie du stock de SIM','Jours de vente restants',coverBars([S.sups[mySup]]))}`;
- return`<div class="bi hd">${ra?`<div class="slic"><select id="fzs" aria-label="Zone"><option value="">Toute la zone</option>${ss.map(s=>`<option value="${esc(s.id)}"${c.z===s.id?' selected':''}>${esc(s.zone)}</option>`).join('')}</select>${monthSel('dm',c.m)}<select id="fk" aria-label="Indicateur"><option value="all">Tous les indicateurs</option>${K(c.m).map(k=>`<option value="${esc(k.k)}"${c.k===k.k?' selected':''}>${esc(k.l)}</option>`).join('')}</select></div>`:''}${H.demoB}${H.cards}
+ return`<div class="bi hd">${ra?`<div class="slic"><select id="fzs" aria-label="Zone"><option value="">Toute la zone</option>${ss.map(s=>`<option value="${esc(s.id)}"${c.z===s.id?' selected':''}>${esc(s.zone)}</option>`).join('')}</select>${monthSel('dm',c.m)}<select id="fk" aria-label="Indicateur"><option value="all">Tous les indicateurs</option>${K(c.m).map(k=>`<option value="${esc(k.k)}"${c.k===k.k?' selected':''}>${esc(k.l)}</option>`).join('')}</select></div>`:''}${H.demoB}${mkCard()}${H.cards}
  <div class="r75">${H.evoS}${ra?zonesD(c):shareTile(c)}</div><div class="r444">${H.alert}${det}${H.qaS}</div><div class="r543">${H.rgS||'<span></span>'}${last}${key}</div><div class="r444">${H.urS}${extra}</div>
  ${ra?'':myActions().replace('<section class="mt">','<section class="tile">')}<section class="tile"><details><summary>Voir les chiffres en tableau</summary>${ra?matrix(c.z?ss.filter(s=>s.id===c.z):ss,c.m):kpiRows(D.st)}</details></section></div>`;
 }
@@ -1286,7 +1328,7 @@ V.plans=()=>{
  return`<div class="wrap"><div class="tools" style="justify-content:space-between"><div class="chips">${[['planning','Planning'],['semaine','Fiches de la semaine'],['speciales','Actions spéciales'],['mois','Mois et stratégie']].map(([k,l])=>`<button data-ptab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
  <div class="tools" style="margin:0">${ra?'<button class="btn" data-newplan="strat">+ Plan stratégique</button>':'<button class="btn" data-newplan="hebdo">+ Plan de la semaine</button><button class="btn sec" data-newplan="special">+ Action spéciale</button><button class="btn sec" data-newplan="mensuel">+ Autre plan</button>'}</div></div>${body}</div>`;
 }
-function planForm(level,p){
+function planForm(level,p,pre){
  const ra=role==='ra',kp=[['','Tous indicateurs'],...C().kpis.map(k=>[k.k,k.l])],st=[['afaire','À faire'],['encours','En cours'],['fait','Réalisé']];
  const parents=[['','— Aucun —'],...Object.values(S.plans).filter(x=>x.level==='strat'&&(!x.sup||x.sup===(p?.sup||mySup))).map(x=>[x.id,x.title])];
  let f,def={status:'afaire'};
@@ -1296,7 +1338,7 @@ function planForm(level,p){
  else{f=[['level','Type','select',[['mensuel','Plan du mois'],['correctif','Plan correctif']]],['title','Intitulé','text',0,1],['kpi','Indicateur visé','select',kp],['parent','Découle du plan stratégique','select',parents],['actions','Actions concrètes','textarea',0,1],['start','Début','date'],['due','Fin prévue','date'],['status','État','select',st],['suivi','Suivi','textarea']];def.level=level;def.start=today()}
  const own=p&&(ra?p.level==='strat':p.sup===mySup&&p.level!=='strat');
  const ro=p&&p.level==='strat'&&!ra;
- modal(p?(PLV[p.level]||'Plan'):'Nouveau : '+(PLV[level]||'plan'),ro?[['status','État chez vous','select',st],['suivi','Votre suivi','textarea']]:f,ro?S.pfol[p.id+'_'+mySup]||{status:'afaire'}:p||def,o=>{
+ modal(p?(PLV[p.level]||'Plan'):'Nouveau : '+(PLV[level]||'plan'),ro?[['status','État chez vous','select',st],['suivi','Votre suivi','textarea']]:f,ro?S.pfol[p.id+'_'+mySup]||{status:'afaire'}:p||{...def,...pre},o=>{
   if(ro){put('pfol',p.id+'_'+mySup,{pid:p.id,sup:mySup,status:o.status,suivi:o.suivi});toast('Suivi envoyé au RA');return}
   const lv=o.level||level,n={...(p||{}),...o,level:lv,sup:lv==='strat'?o.sup:(p?.sup||mySup)};
   if(lv==='hebdo'){n.week=monday(o.week);n.month=n.week.slice(0,7);n.title='Plan de la semaine du '+fdate(n.week)}
@@ -1696,10 +1738,10 @@ const linkScreen=()=>`<div class="center"><h1>Relier votre compte</h1><p>Saisiss
 
 const repCount=()=>{const a=[...document.querySelectorAll('.kin input')],n=a.filter(x=>x.value!=='').length;if($('repn'))$('repn').textContent=n===a.length?'Tous les chiffres sont saisis':`${n} sur ${a.length} chiffres saisis`};
 /* ---------- navigation et rendu ---------- */
-const NAV={ra:[['tableau','Tableau de bord'],['todo','À traiter'],['rapports','Rapports du jour'],['evolution','Évolution'],['hebdo','Affiches'],['objectifs','Objectifs et KPI'],['plans','Plans d’action'],['reunions','Réunions'],['dfa','Base DFA'],['exports','Exports des bases'],['stock','Stock SIM'],['alertes','Alertes'],['equipe','Équipe']],
- sup:[['tableau','Mon tableau de bord'],['rapport','Rapport du soir'],['todo','À traiter'],['evolution','Évolution'],['plans','Plans d’action'],['reunions','Réunions'],['dfa','Mes DFA'],['stock','Mon stock'],['alertes','Alertes']]};
+const NAV={ra:[['tableau','Tableau de bord'],['todo','À traiter'],['rapports','Rapports du jour'],['evolution','Évolution'],['hebdo','Affiches'],['objectifs','Objectifs et KPI'],['plans','Plans d’action'],['marches','Marchés'],['reunions','Réunions'],['dfa','Base DFA'],['exports','Exports des bases'],['stock','Stock SIM'],['alertes','Alertes'],['equipe','Équipe']],
+ sup:[['tableau','Mon tableau de bord'],['rapport','Rapport du soir'],['todo','À traiter'],['evolution','Évolution'],['plans','Plans d’action'],['marches','Marchés'],['reunions','Réunions'],['dfa','Mes DFA'],['stock','Mon stock'],['alertes','Alertes']]};
 const NSH={dfa:'Mes DFA',todo:'À traiter',tableau:'Accueil',rapports:'Rapports',hebdo:'Affiches',rapport:'Rapport',plans:'Plans',alertes:'Alertes'};
-const ICO={todo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',evolution:'M4 18l5-6 4 3 7-9M15 6h5v5',tableau:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',rapports:'M6 3h9l4 4v14H6zM9 12h7M9 16h5',rapport:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',hebdo:'M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4M15.500 8.500h.01',objectifs:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',plans:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',reunions:'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5',dfa:'M9 5a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM3 20c0-4 3-5 6-5s6 1 6 5M16 5.500a3.200 3.200 0 0 1 0 6M18 15.500c2 .6 3 2 3 4.500',exports:'M12 4v11M8 11l4 4 4-4M4 20h16',stock:'M6 3h8l4 4v14H6zM9 12h6v6H9z',alertes:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',equipe:'M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5 20v-6h14v6M12 10v4',plus:'M5 12h.01M12 12h.01M19 12h.01'};
+const ICO={marches:'M4 10l1.500-6h13L20 10M4 10a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0 2.700 2.700 0 0 0 5.300 0M6 13v7h12v-7M10 20v-4h4v4',todo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',evolution:'M4 18l5-6 4 3 7-9M15 6h5v5',tableau:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',rapports:'M6 3h9l4 4v14H6zM9 12h7M9 16h5',rapport:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',hebdo:'M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4M15.500 8.500h.01',objectifs:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',plans:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',reunions:'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5',dfa:'M9 5a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM3 20c0-4 3-5 6-5s6 1 6 5M16 5.500a3.200 3.200 0 0 1 0 6M18 15.500c2 .6 3 2 3 4.500',exports:'M12 4v11M8 11l4 4 4-4M4 20h16',stock:'M6 3h8l4 4v14H6zM9 12h6v6H9z',alertes:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',equipe:'M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5 20v-6h14v6M12 10v4',plus:'M5 12h.01M12 12h.01M19 12h.01'};
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]||''}"${k==='plus'?' stroke-width="3.500"':''}/></svg>`;
 function render(fromWrite){
  const ae=document.activeElement;
@@ -1789,6 +1831,7 @@ document.addEventListener('change',e=>{
   const m=Object.values(q).sort((x,y)=>y[0]-x[0])[0],hx=m&&'#'+m.slice(1).map(v=>Math.round(v/m[0]).toString(16).padStart(2,'0')).join('');if(hx&&hx!==C().color)confirmBox('Utiliser aussi la couleur du logo dans l’application et sur les affiches ?',()=>put('cfg','main',{...C(),color:hx}))};img.onerror=()=>toast('Image illisible');img.src=u;return}
  if(id==='pnote'){const dd=F.pmode==='semaine'?'w'+monday(F.hw||today()):F.hw||today();put('cfg','note_'+dd,{t:t.value.trim().slice(0,170)});return}
  if(role==='ra'&&/^g_(dealer|ent|region|dep|tss)$/.test(id)){const c=C();put('cfg','main',{...c,org:{...ORG(),[id.slice(2)]:t.value}});return}
+ if(id==='mkd'){F.mkd=t.value||today();render(true);return}
  if(/^s_/.test(id)){const c=C(),k=id.slice(2);put('cfg','main',{...c,[k]:k==='sunday'?t.value==='1':k==='stockMin'?+t.value||0:t.value})}
 });
 document.addEventListener('input',e=>{
@@ -1903,6 +1946,11 @@ document.addEventListener('click',async e=>{
  if(d.rmode){F.rmode=d.rmode;return render(true)}
  if(d.mv)return mvForm(d.mv);
  if(d.emv){const x=S.stock[d.emv];return mvForm(x.type,x)}
+ if('mkt'in d){F.mkt=d.mkt;return render(true)}
+ if(d.mkgo){const q=F.mkd||today(),n=+d.mkgo;if(F.mkt==='mois'){const x=pd(q.slice(0,7)+'-01');x.setMonth(x.getMonth()+n);F.mkd=ymd(x)}else F.mkd=addDays(q,7*n);return render(true)}
+ if('mke'in d&&role==='ra')return mkForm(d.mke);
+ if(d.mkp)return planForm('special',null,{skind:'Opération marché',date:d.mkp,lieu:mkDay(d.mkp).map(x=>'Marché de '+x.n).join(', ')});
+ if(el.id==='mkcp')return copy(mkText(mkSpan()),'Calendrier copié, collez-le dans WhatsApp');
  if(d.newplan)return planForm(d.newplan);
  if(d.plan){const p=S.plans[d.plan];return planForm(p.level,p)}
  if(d.sd){F.sd=d.sd;render(true);scrollTo(0,0);return}
