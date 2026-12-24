@@ -252,6 +252,14 @@ nav a svg{width:22px;height:22px}
 .ipl{list-style:none;margin:0;padding:0}.ipl li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}.bt{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.bt i{font-style:normal;font-size:13px;font-weight:600;padding:2px 9px;border-radius:6px;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);text-decoration:line-through;opacity:.75}.bt i.on{background:var(--okb);color:var(--okt);box-shadow:none;text-decoration:none;opacity:1}td .bt{margin:0;flex-wrap:nowrap}small.isz{color:var(--amb);margin-top:7px;line-height:1.45}.rad2{border:0;margin:0;padding:0;display:grid;gap:4px}.rad2 label{display:flex;gap:10px;align-items:center;min-height:44px}.rad2 input{width:20px;height:20px;min-height:0}
 .dfl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.dfl li{background:var(--card);border-radius:12px;padding:14px 16px}.dfh{display:flex;justify-content:space-between;gap:10px;align-items:start}.dfh strong{font-size:17px;font-weight:600;line-height:1.3}.dfl p{margin:3px 0;font-size:16px}
 .dfa{display:flex;gap:8px;flex-wrap:wrap}.dfl .dfa{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.dfl .dfa .btn{flex:1 1 auto;white-space:nowrap}td .dfa{flex-wrap:nowrap}td .dfa .btn{white-space:nowrap}.cfl li{align-items:center}.cfl li div{flex:1 1 200px}
+.gtools{align-items:center}.gnav{display:flex;align-items:center;gap:8px}.gnav strong{min-width:150px;text-align:center}.gnav .btn{width:44px;padding:0;font-size:22px}
+.gantt{--lab:320px;padding:16px 18px 10px;overflow:clip}.gh,.gr{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center}.gt{position:relative;align-self:stretch;min-height:44px;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/calc(100%/var(--n)) 100%}
+.gh .gt{min-height:28px;background:none;font-size:13px;color:var(--mut)}.gh .gt span{position:absolute;bottom:5px;text-align:center;white-space:nowrap}.gh .gt .now{color:var(--red);font-weight:700}
+.gd{display:inline-flex;align-items:center;gap:6px}.gd:before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c);flex:none}.glg{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0 12px 6px 0;font-size:13px;color:var(--mut)}
+.gg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;border-top:1px solid var(--line)}.gr .gl{display:flex;align-items:center;gap:8px;padding-right:12px}.gl>button:first-child{flex:1;text-align:left;padding:8px 0;min-height:44px}.gl strong{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.gl small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4}.gr.gst .gl{padding-left:18px}.gr.gst strong{font-weight:400}.gl>button:first-child:hover strong{text-decoration:underline}
+.gp{flex:none;font-size:14px;font-weight:600;min-height:44px;padding:0 6px;color:var(--gd)}.gb{position:absolute;top:50%;height:22px;translate:0 -50%;background:var(--c);border-radius:6px;background-clip:padding-box;border:solid transparent;border-width:0 2px}.gr.gst .gb{height:13px}.gb.cl{border-top-left-radius:0;border-bottom-left-radius:0}.gb.cr{border-top-right-radius:0;border-bottom-right-radius:0}
+.gn{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--red)}.gw{position:absolute;top:0;bottom:0;background:var(--mist)}
+@media(max-width:860px){.gantt{padding:14px 14px 8px}.gh,.gr{grid-template-columns:minmax(0,1fr)}.gh .gl{padding:0}.gt{min-height:30px;margin-bottom:8px}.gr .gl{padding-right:0}.gr.gst .gl{padding-left:14px}.gh .lo{visibility:hidden}.gnav{flex:1 1 100%;justify-content:space-between}.gtools select{flex:1 1 100%}}
 .act h3{display:flex;justify-content:space-between;font-size:15px;padding-bottom:4px}.act h3.q1{color:var(--red);background:none}.act ul{list-style:none;margin:0;padding:0}.act li{padding:11px 0;border-top:1px solid var(--line)}.act li strong{display:block;font-weight:600;font-size:15px;line-height:1.3}.act li small{margin:3px 0 8px;line-height:1.38}.act li .btn{background:var(--ink);color:var(--card);padding:6px 16px;font-size:14.5px}.act .nil{color:var(--mut);margin:4px 0 10px}
 .ql{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;background:none!important}.ql span{font-weight:600}.act h3.q2{background:none;color:var(--ink);margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}.act li small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #tops{flex:1;min-width:0}#tops .slic{flex-wrap:nowrap;justify-content:flex-end}#tops .slic select{max-width:210px}#tops:empty{display:none}
@@ -1039,12 +1047,95 @@ function planCard(p){
  <h3 style="margin:8px 0 4px">${esc(p.title||PLV[p.level])}</h3><small>${p.level==='strat'?(p.sup?'Pour '+esc(sname(p.sup)):'Pour tous les superviseurs'):esc(sname(p.sup))}${p.level==='special'?` · ${fdate(p.date)}${p.time?' à '+esc(p.time):''}${p.lieu?' · '+esc(p.lieu):''}${p.dfa?' · '+nf(p.dfa)+' DFA':''}`:p.due?' · échéance '+fdate(p.due):''}${kl?' · '+esc(kl):''}</small>
  ${p.cible?`<small style="margin-top:6px">Objectif : ${esc(p.cible)}</small>`:''}${p.actions?`<p class="note">${esc(p.actions)}</p>`:''}${p.suivi?`<small style="margin-top:6px">${p.level==='special'?'Résultat':'Bilan'} : ${esc(p.suivi)}</small>`:''}${p.level==='strat'?Object.values(S.pfol).filter(q=>q.pid===p.id).map(q=>`<small style="margin-top:6px"><strong>${role==='ra'?esc(sname(q.sup)):'Votre suivi'}</strong> : ${PST[q.status]?.[0]||''}${q.suivi?', '+esc(q.suivi):''}</small>`).join(''):''}${p.parent&&S.plans[p.parent]?`<small style="margin-top:6px">Découle de : ${esc(S.plans[p.parent].title)}</small>`:''}</div>`;
 }
+/* ---------- planning Gantt ---------- */
+const GST={afaire:['À faire','#9a9da5'],encours:['En cours','#257de0'],fait:['Réalisé','#16935a'],retard:['En retard','#cf3527']};
+const mEnd=m=>addDays(addDays(m+'-28',4).slice(0,7)+'-01',-1),dDiff=(a,b)=>Math.round((Date.parse(b+'T12:00Z')-Date.parse(a+'T12:00Z'))/864e5);
+const gName=(f,o)=>pd(f).toLocaleDateString('fr-FR',o);
+/* début et fin d'un plan, selon son type */
+function pSpan(p){
+ let a,b;const m=p.month||month();
+ if(p.level==='hebdo'){a=p.week;b=addDays(p.week,6)}else if(p.level==='special'){a=p.date;b=p.end||p.date}else{a=p.start||m+'-01';b=p.due||mEnd(m);if(!p.start&&b<a)a=b}
+ return[a,b<a?a:b];
+}
+const gState=(st,b)=>(st||'afaire')!=='fait'&&b<today()?'retard':st||'afaire';
+function gModel(){
+ const ra=role==='ra',sc=F.gs||'mois',ref=F.gd||today(),from=sc==='semaine'?monday(ref):ref.slice(0,7)+'-01',to=sc==='semaine'?addDays(from,6):mEnd(ref.slice(0,7)),n=dDiff(from,to)+1,mon=monday(today());
+ const inR=(a,b)=>a&&a<=to&&b>=from,ord={strat:0,mensuel:1,hebdo:2,special:3,correctif:4};
+ const rowsOf=L=>L.map(p=>({p,s:pSpan(p)})).filter(({p,s})=>inR(...s)||(p.steps||[]).some(e=>inR(e.start,e.end||e.start))).sort((x,y)=>ord[x.p.level]-ord[y.p.level]||x.s[0].localeCompare(y.s[0])).flatMap(({p,s})=>{
+  const own=ra?p.level==='strat'||!!S.sups[p.sup]?.self:p.sup===mySup&&p.level!=='strat',st=!ra&&p.level==='strat'?S.pfol[p.id+'_'+mySup]?.status:p.status,E=p.steps||[],ok=E.filter(e=>e.status==='fait').length;
+  return[{p,own,title:p.title||PLV[p.level],type:p.level==='special'?p.skind||'Action spéciale':PLV[p.level],who:p.lieu||'',more:[p.time||'',p.lieu||'',E.length?`${ok} étape${ok>1?'s':''} sur ${E.length}`:''].filter(Boolean).join(', '),a:s[0],b:s[1],st:gState(st,s[1])},
+   ...E.map((e,i)=>({p,i,own,title:e.t,type:'Étape',who:e.who||'',more:e.who||'',a:e.start,b:e.end&&e.end>e.start?e.end:e.start,st:gState(e.status,e.end||e.start)})).sort((x,y)=>x.a.localeCompare(y.a))]});
+ const P=Object.values(S.plans),G=[];
+ const z=rowsOf(P.filter(p=>p.level==='strat'&&(ra?!p.sup:!p.sup||p.sup===mySup)));if(z.length&&!(ra&&F.psup))G.push({name:ra?'Toute la zone':'Orientations du RA',rows:z});
+ for(const s of ra?sups().filter(s=>!F.psup||s.id===F.psup):sups().filter(s=>s.id===mySup))G.push({name:s.zone+(ra&&s.name?', '+s.name:''),miss:mon>=from&&mon<=to&&!weekPlan(s.id,mon),rows:rowsOf(P.filter(p=>p.sup===s.id&&(ra||p.level!=='strat')))});
+ return{sc,ref,from,to,n,G,label:sc==='semaine'?`Semaine du ${gName(from,{day:'numeric',month:'long'})} au ${gName(to,{day:'numeric',month:'long',year:'numeric'})}`:gName(from,{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase())};
+}
+const gDates=r=>r.a===r.b?fdate(r.a):gName(r.a,{day:'numeric',month:'short'})+' au '+gName(r.b,{day:'numeric',month:'short'});
+function ganttView(){
+ const M=gModel(),ra=role==='ra',{n,from,to}=M,pc=x=>(x/n*100).toFixed(3)+'%',t=today(),days=[...Array(n)].map((_,i)=>addDays(from,i)),off=d=>!C().sunday&&pd(d).getDay()===0;
+ const marks=days.map((d,i)=>off(d)?`<i class="gw" style="left:${pc(i)};width:${pc(1)}"></i>`:'').join('')+(t>=from&&t<=to?`<i class="gn" style="left:${pc(dDiff(from,t)+.5)}"></i>`:'');
+ const row=r=>{const a=r.a<from?from:r.a,b=r.b>to?to:r.b,vis=a<=to&&b>=from,k=r.i!=null?`data-gstep="${esc(r.p.id)}" data-i="${r.i}"`:`data-plan="${esc(r.p.id)}"`;
+  return`<div class="gr${r.i!=null?' gst':''}"><div class="gl"><button ${k}><strong>${esc(r.title)}</strong><small><span style="--c:${GST[r.st][1]}" class="gd">${GST[r.st][0]}</span> ${gDates(r)}${r.more?', '+esc(r.more):''}</small></button>${r.i==null&&r.own?`<button class="gp" data-gadd="${esc(r.p.id)}" aria-label="Ajouter une étape à ${esc(r.title)}">+ Étape</button>`:''}</div><div class="gt">${marks}${vis?`<button class="gb${r.a<from?' cl':''}${r.b>to?' cr':''}" ${k} tabindex="-1" aria-hidden="true" title="${esc(r.title)}, ${gDates(r)}" style="--c:${GST[r.st][1]};left:${pc(dDiff(from,a))};width:${pc(dDiff(a,b)+1)}"></button>`:''}</div></div>`};
+ const any=M.G.some(g=>g.rows.length);
+ return`<div class="tools gtools"><div class="chips">${[['mois','Mois'],['semaine','Semaine']].map(([k,l])=>`<button data-gs="${k}" class="${M.sc===k?'on':''}" aria-pressed="${M.sc===k}">${l}</button>`).join('')}</div><div class="gnav"><button class="btn sec" data-gm="-1" aria-label="Période précédente">‹</button><strong>${M.label}</strong><button class="btn sec" data-gm="1" aria-label="Période suivante">›</button></div>${t<from||t>to?'<button class="btn sec" data-gm="0">Aujourd’hui</button>':''}${ra?supSel('psup',F.psup||'',true):''}</div>
+ <section class="card gantt" style="--n:${n}"><div class="gh"><div class="gl"><ul class="glg">${Object.values(GST).map(([l,c])=>`<li style="--c:${c}" class="gd">${l}</li>`).join('')}</ul></div><div class="gt">${days.map((d,i)=>`<span class="${d===t?'now':''}${M.sc==='mois'&&pd(d).getDay()!==1&&d!==t?' lo':''}" style="left:${pc(i)};width:${pc(1)}">${M.sc==='semaine'?gName(d,{weekday:'short'}).replace('.','')+' ':''}${+d.slice(8)}</span>`).join('')}</div></div>
+ ${M.G.map(g=>`<div class="gg"><h3>${esc(g.name)}</h3>${g.miss?'<span class="pill mid">Plan de cette semaine à faire</span>':''}</div>${g.rows.map(row).join('')||'<p class="meta" style="margin:0;padding:4px 0 14px">Rien de prévu sur cette période.</p>'}`).join('')||'<p class="empty">Aucun superviseur.</p>'}</section>
+ ${any?'<div class="tools" style="margin-top:14px"><button class="btn sec" id="gxl">Extraire en Excel</button><button class="btn sec" id="gimg">Extraire en image</button></div>':''}`;
+}
+function stepForm(p,i){
+ const e=i==null?null:p.steps[i],[a,b]=pSpan(p),t=today(),d0=t>=a&&t<=b?t:a;
+ modal(e?'Modifier l’étape':'Nouvelle étape',[['t','Étape','text',0,1],['who','Responsable (DFA, binôme, équipe)','text'],['start','Début','date',0,1],['end','Fin','date',0,1],['status','État','select',[['afaire','À faire'],['encours','En cours'],['fait','Réalisé']]]],e||{start:d0,end:d0,status:'afaire'},o=>{
+  if(o.end<o.start)return toast('La fin est avant le début. Étape non enregistrée.');const q=S.plans[p.id]||p,s=[...(q.steps||[])];if(e)s[i]=o;else s.push(o);put('plans',p.id,{...q,steps:s});toast('Étape enregistrée');
+ },{intro:'Plan : '+(p.title||PLV[p.level])+', '+gDates({a,b})+'.',onDelete:e?()=>{const q=S.plans[p.id]||p;put('plans',p.id,{...q,steps:q.steps.filter((_,j)=>j!==i)})}:null,delMsg:'Supprimer cette étape ?'});
+}
+/* extraction : même période et même filtre que l'écran */
+const gFile=(M,x)=>`Planning_${C().zone.replace(/\s+/g,'_')}_${M.sc==='semaine'?'semaine_'+M.from:M.from.slice(0,7)}.${x}`,gTitle=()=>'Planning des actions, '+(role==='ra'?C().zone:S.sups[mySup]?.zone||'');
+function ganttX(M){
+ const x=s=>String(s??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),col=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
+ const ser=d=>dDiff('1899-12-30',d),days=[...Array(M.n)].map((_,i)=>addDays(M.from,i)),H=['Zone','Action','Type','Responsable ou lieu','Début','Fin','État'],K=Object.keys(GST),R=[];
+ const c=(v,s)=>({v,s});R.push([c(gTitle()+(demoOn?' (EXEMPLE, données fictives)':''),1)]);R.push([c(M.label,2)]);R.push([...H.map(h=>c(h,3)),...days.map(d=>c(gName(d,{weekday:'narrow'}).toUpperCase()+'\n'+(+d.slice(8)),4))]);
+ for(const g of M.G)for(const r of g.rows)R.push([c(g.name,5),c((r.i!=null?'   ':'')+r.title,r.i!=null?5:6),c(r.type,5),c(r.who,5),c(ser(r.a),7),c(ser(r.b),7),c(GST[r.st][0],5),...days.map(d=>c('',d>=r.a&&d<=r.b?9+K.indexOf(r.st):8))]);
+ const last=col(6+M.n),ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pk='http://schemas.openxmlformats.org/package/2006/',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.',hd='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+ const xf=(num,f,fl,b,al)=>`<xf numFmtId="${num}" fontId="${f}" fillId="${fl}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment ${al}/></xf>`,fill=h=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${h}"/><bgColor indexed="64"/></patternFill></fill>`,sd=q=>`<${q} style="thin"><color rgb="FFD5D7DB"/></${q}>`,le='vertical="center" wrapText="1"',ce='horizontal="center" vertical="center" wrapText="1"';
+ return zip([
+  ['[Content_Types].xml',`${hd}<Types xmlns="${pk}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${ct}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}styles+xml"/></Types>`],
+  ['_rels/.rels',`${hd}<Relationships xmlns="${pk}relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',`${hd}<workbook xmlns="${ns}" xmlns:r="${rel}"><sheets><sheet name="Planning" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">Planning!$1:$3</definedName></definedNames></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`${hd}<Relationships xmlns="${pk}relationships"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',`${hd}<styleSheet xmlns="${ns}"><fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="16"/><name val="Calibri"/></font><font><sz val="12"/><color rgb="FF5C5F66"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('191A1D')}${K.map(k=>fill(GST[k][1].slice(1).toUpperCase())).join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${['left','right','top','bottom'].map(sd).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(0,1,0,0,'vertical="center"')}${xf(0,2,0,0,'vertical="center"')}${xf(0,3,2,1,le)}${xf(0,3,2,1,ce)}${xf(0,0,0,1,le)}${xf(0,4,0,1,le)}${xf(14,0,0,1,ce)}${xf(0,0,0,1,ce)}${K.map((k,i)=>xf(0,0,3+i,1,ce)).join('')}</cellXfs></styleSheet>`],
+  ['xl/worksheets/sheet1.xml',`${hd}<worksheet xmlns="${ns}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane xSplit="2" ySplit="3" topLeftCell="C4" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${[20,40,22,26,12,12,11].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}<col min="8" max="${7+M.n}" width="${M.sc==='semaine'?9:4}" customWidth="1"/></cols><sheetData>${R.map((r,i)=>`<row r="${i+1}" ht="${i===0?28:i===2?32:i===1?20:24}" customHeight="1">${r.map(({v,s},j)=>`<c r="${col(j)+(i+1)}" s="${s}"${v===''?'/>':typeof v==='number'?`><v>${v}</v></c>`:` t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`}`).join('')}</row>`).join('')}</sheetData><autoFilter ref="A3:G${R.length}"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`]
+ ]);
+}
+async function ganttPng(M){
+ await Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 24px "Instrument Sans"').catch(()=>{})));
+ const W=1600,L=560,P=48,TW=W-L-P,rh=r=>r.i!=null?46:62,cv=document.createElement('canvas'),g=cv.getContext('2d'),t=today(),G=M.G,H=230+G.reduce((s,q)=>s+58+(q.rows.length?q.rows.reduce((a,r)=>a+rh(r),0):44),0)+70;
+ cv.width=W*1.5;cv.height=H*1.5;g.scale(1.5,1.5);const css=getComputedStyle(document.documentElement),br=(css.getPropertyValue('--g')||'#00a862').trim(),X=d=>L+dDiff(M.from,d)/M.n*TW,dw=TW/M.n;
+ const T=(s,x,y,sz,w,c,mx,al='left')=>{g.font=`${w} ${sz}px "Instrument Sans",sans-serif`;g.fillStyle=c;g.textAlign=al;s=String(s);if(mx&&g.measureText(s).width>mx){while(s.length>1&&g.measureText(s+'…').width>mx)s=s.slice(0,-1);s=s.trimEnd()+'…'}g.fillText(s,x,y)};
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle=br;g.fillRect(0,0,W,14);
+ T(gTitle(),P,72,38,700,'#191a1d',W-2*P);T(M.label+(demoOn?', EXEMPLE, données fictives':''),P,108,24,400,'#5c5f66');
+ let lx=P;for(const[l,c]of Object.values(GST)){g.fillStyle=c;g.beginPath();g.roundRect(lx,137,22,14,4);g.fill();T(l,lx+30,151,20,400,'#33363c');lx+=64+g.measureText(l).width}
+ let y=190;for(let i=0;i<M.n;i++){const d=addDays(M.from,i);T((M.sc==='semaine'?gName(d,{weekday:'short'}).replace('.','')+' ':'')+(+d.slice(8)),L+(i+.5)*dw,y,M.sc==='semaine'?20:17,d===t?700:400,d===t?'#cf3527':'#5c5f66',0,'center')}
+ y=208;for(const q of G){g.fillStyle='#f0f0ee';g.fillRect(P,y,W-2*P,46);T(q.name,P+14,y+31,23,700,'#191a1d',W-2*P-30);y+=58;
+  if(!q.rows.length){T('Rien de prévu sur cette période.',P+14,y+18,20,400,'#5c5f66');y+=44}
+  for(const r of q.rows){const h=rh(r),st=r.i!=null,x0=P+(st?38:14);T(r.title,x0,y+(st?18:23),st?19:22,st?400:600,'#191a1d',L-x0-20);T(gDates(r)+(r.who?', '+r.who:''),x0,y+(st?37:47),16,400,'#5c5f66',L-x0-20);
+   g.fillStyle='#e6e7e5';for(let i=0;i<=M.n;i++)g.fillRect(L+i*dw,y-6,1,h);const a=r.a<M.from?M.from:r.a,b=r.b>M.to?M.to:r.b;if(a<=M.to&&b>=M.from){const bh=st?16:26;g.fillStyle=GST[r.st][1];g.beginPath();g.roundRect(X(a)+2,y+(h-12-bh)/2,(dDiff(a,b)+1)*dw-4,bh,6);g.fill()}y+=h}}
+ if(t>=M.from&&t<=M.to){g.fillStyle='#cf3527';g.fillRect(X(t)+dw/2-1,200,2,y-206)}
+ T('Établi le '+gName(t,{day:'numeric',month:'long',year:'numeric'}),P,y+32,18,400,'#5c5f66');
+ return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+async function ganttOut(kind){
+ const M=gModel(),name=gFile(M,kind);
+ try{const data=kind==='png'?await ganttPng(M):ganttX(M);
+  if(WEB&&kind==='png'&&matchMedia('(pointer:coarse)').matches){const f=new File([data],name,{type:'image/png'});if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e?.name==='AbortError')return}}
+  if(!dl)return toast('Téléchargement indisponible ici');await dl.save({filename:name,data});toast('Planning extrait')}catch(x){if(x?.code!=='declined')toast('Extraction impossible. Réessayez.')}
+}
 V.plans=()=>{
- const ra=role==='ra',tab=F.ptab||'semaine',mon=monday(F.pw||today()),m=F.pm||month(),P=Object.values(S.plans);
+ const ra=role==='ra',tab=F.ptab||'planning',mon=monday(F.pw||today()),m=F.pm||month(),P=Object.values(S.plans);
  const mine=p=>ra||p.sup===mySup||(p.level==='strat'&&!p.sup);
  const strat=P.filter(p=>p.level==='strat'&&mine(p));
  let body='';
- if(tab==='semaine'){
+ if(tab==='planning')body=ganttView();
+ else if(tab==='semaine'){
   const sm=mon.slice(0,7),orient=strat.filter(p=>p.month===sm||p.month===addDays(mon,6).slice(0,7));
   const sp=P.filter(p=>p.level==='special'&&mine(p)&&p.date>=mon&&p.date<=addDays(mon,6)).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
   body=`<div class="tools"><label class="meta" style="display:flex;gap:8px;align-items:center">Semaine contenant le<input type="date" id="pw" value="${F.pw||today()}"></label></div>
@@ -1059,17 +1150,17 @@ V.plans=()=>{
   body=`<div class="tools">${monthSel('pm',m)}</div><h2>Plans stratégiques du RA</h2><div class="grid">${strat.filter(p=>p.month===m).map(planCard).join('')||`<p class="empty">${ra?'Définissez les grands axes du mois : chaque superviseur les déclinera en plans de la semaine.':'Aucun plan stratégique ce mois-ci.'}</p>`}</div>
   <h2 class="mt">Plans du mois et plans correctifs</h2><div class="grid">${ot.map(planCard).join('')||'<p class="empty">Aucun.</p>'}</div>`;
  }
- return`<div class="wrap"><div class="tools" style="justify-content:space-between"><div class="chips">${[['semaine','Semaine'],['speciales','Actions spéciales'],['mois','Mois et stratégie']].map(([k,l])=>`<button data-ptab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
+ return`<div class="wrap"><div class="tools" style="justify-content:space-between"><div class="chips">${[['planning','Planning'],['semaine','Fiches de la semaine'],['speciales','Actions spéciales'],['mois','Mois et stratégie']].map(([k,l])=>`<button data-ptab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
  <div class="tools" style="margin:0">${ra?'<button class="btn" data-newplan="strat">+ Plan stratégique</button>':'<button class="btn" data-newplan="hebdo">+ Plan de la semaine</button><button class="btn sec" data-newplan="special">+ Action spéciale</button><button class="btn sec" data-newplan="mensuel">+ Autre plan</button>'}</div></div>${body}</div>`;
 }
 function planForm(level,p){
  const ra=role==='ra',kp=[['','Tous indicateurs'],...C().kpis.map(k=>[k.k,k.l])],st=[['afaire','À faire'],['encours','En cours'],['fait','Réalisé']];
  const parents=[['','— Aucun —'],...Object.values(S.plans).filter(x=>x.level==='strat'&&(!x.sup||x.sup===(p?.sup||mySup))).map(x=>[x.id,x.title])];
  let f,def={status:'afaire'};
- if(level==='strat'){f=[['title','Intitulé','text',0,1],['kpi','Indicateur visé','select',kp],['sup','Concerne','select',[['','Tous les superviseurs'],...supOpts()]],['month','Mois (AAAA-MM)','month',0,1],['actions','Axes et actions attendues','textarea',0,1],['due','Échéance','date'],['status','État','select',st],['suivi','Suivi','textarea']];def.month=month()}
+ if(level==='strat'){f=[['title','Intitulé','text',0,1],['kpi','Indicateur visé','select',kp],['sup','Concerne','select',[['','Tous les superviseurs'],...supOpts()]],['month','Mois (AAAA-MM)','month',0,1],['actions','Axes et actions attendues','textarea',0,1],['start','Début','date'],['due','Fin prévue','date'],['status','État','select',st],['suivi','Suivi','textarea']];def.month=month()}
  else if(level==='hebdo'){f=[['week','Semaine du (lundi)','date',0,1],['parent','Découle du plan stratégique','select',parents],['cible','Objectifs chiffrés de la semaine','textarea',0,1],['actions','Actions prévues (par jour, par DFA, par localité)','textarea',0,1],['status','État','select',st],['suivi','Bilan de la semaine','textarea']];def.week=monday(F.pw||today())}
- else if(level==='special'){f=[['skind','Type d’action','select',SPK.map(x=>[x,x])],['title','Nom de l’action (facultatif)','text'],['date','Date','date',0,1],['time','Heure','time'],['lieu','Lieu','text',0,1],['dfa','DFA mobilisés','number'],['kpi','Indicateur visé','select',kp],['cible','Objectif chiffré','text'],['actions','Déroulé','textarea'],['status','État','select',st],['suivi','Résultats obtenus','textarea']];def={...def,skind:'Bar raid',date:today()}}
- else{f=[['level','Type','select',[['mensuel','Plan du mois'],['correctif','Plan correctif']]],['title','Intitulé','text',0,1],['kpi','Indicateur visé','select',kp],['parent','Découle du plan stratégique','select',parents],['actions','Actions concrètes','textarea',0,1],['due','Échéance','date'],['status','État','select',st],['suivi','Suivi','textarea']];def.level=level}
+ else if(level==='special'){f=[['skind','Type d’action','select',SPK.map(x=>[x,x])],['title','Nom de l’action (facultatif)','text'],['date','Date','date',0,1],['end','Dernier jour, si elle dure plusieurs jours','date'],['time','Heure','time'],['lieu','Lieu','text',0,1],['dfa','DFA mobilisés','number'],['kpi','Indicateur visé','select',kp],['cible','Objectif chiffré','text'],['actions','Déroulé','textarea'],['status','État','select',st],['suivi','Résultats obtenus','textarea']];def={...def,skind:'Bar raid',date:today()}}
+ else{f=[['level','Type','select',[['mensuel','Plan du mois'],['correctif','Plan correctif']]],['title','Intitulé','text',0,1],['kpi','Indicateur visé','select',kp],['parent','Découle du plan stratégique','select',parents],['actions','Actions concrètes','textarea',0,1],['start','Début','date'],['due','Fin prévue','date'],['status','État','select',st],['suivi','Suivi','textarea']];def.level=level;def.start=today()}
  const own=p&&(ra?p.level==='strat':p.sup===mySup&&p.level!=='strat');
  const ro=p&&p.level==='strat'&&!ra;
  modal(p?(PLV[p.level]||'Plan'):'Nouveau : '+(PLV[level]||'plan'),ro?[['status','État chez vous','select',st],['suivi','Votre suivi','textarea']]:f,ro?S.pfol[p.id+'_'+mySup]||{status:'afaire'}:p||def,o=>{
@@ -1636,6 +1727,12 @@ document.addEventListener('click',async e=>{
  if(d.dnum)return dfaNum(S.dfas[d.dnum]);
  
  if(d.ptab){F.ptab=d.ptab;return render(true)}
+ if(d.gs){F.gs=d.gs;return render(true)}
+ if(d.gm){const M=gModel();F.gd=d.gm==='0'?today():d.gm==='1'?addDays(M.to,1):addDays(M.from,-1);return render(true)}
+ if(d.gadd)return stepForm(S.plans[d.gadd]);
+ if(d.gstep){const p=S.plans[d.gstep];return(role==='ra'?p.level==='strat'||S.sups[p.sup]?.self:p.sup===mySup&&p.level!=='strat')?stepForm(p,+d.i):planForm(p.level,p)}
+ if(el.id==='gxl')return ganttOut('xlsx');
+ if(el.id==='gimg')return ganttOut('png');
  if('hw'in d){F.hw='';return render(true)}
  if(el.id==='ocopy'){const m=F.om||month(),p=pd(m+'-01'),pm=ymd(new Date(p.getFullYear(),p.getMonth()-1,1)).slice(0,7);let n=0;for(const s of sups()){const o=S.objectives[pm+'_'+s.id];if(o){put('objectives',m+'_'+s.id,{month:m,sup:s.id,values:{...o.values}});n++}}toast(n?'Objectifs repris du mois précédent':'Aucun objectif le mois précédent');return}
  if(d.cpcode){const s=S.sups[d.cpcode];return copy(invite(s),'Invitation copiée')}
@@ -1652,7 +1749,7 @@ document.addEventListener('click',async e=>{
  if(d.reply){const a=myAlerts(mySup).find(x=>x.key===d.reply);if(!a)return;
   modal('Répondre à l’alerte',[['response',a.type==='objectif'?'Cause du retard et actions correctives':'Votre réponse','textarea',0,1]],{},o=>{
    put('alerts',a.key,{...(a.doc||{}),sup:a.sup,type:a.type,msg:a.msg,sev:a.sev,status:'traitee',response:o.response,respondedAt:Date.now()});
-   if(a.type==='objectif'){const kk=a.key.split('_')[2];put('plans',uid(),{level:'correctif',month:month(),sup:mySup,kpi:kk,title:'Plan correctif : '+(C().kpis.find(k=>k.k===kk)?.l||''),actions:o.response,status:'encours',due:addDays(today(),7)});toast('Réponse envoyée et plan correctif créé')}else toast('Réponse envoyée');
+   if(a.type==='objectif'){const kk=a.key.split('_')[2];put('plans',uid(),{level:'correctif',month:month(),sup:mySup,kpi:kk,start:today(),title:'Plan correctif : '+(C().kpis.find(k=>k.k===kk)?.l||''),actions:o.response,status:'encours',due:addDays(today(),7)});toast('Réponse envoyée et plan correctif créé')}else toast('Réponse envoyée');
   },{intro:a.msg,ok:'Envoyer'});return}
  if(el.id==='newal')return modal('Message à un superviseur',[['sup','Superviseur','select',supOpts().filter(([i])=>!S.sups[i].self),1],['msg','Message','textarea',0,1]],{},o=>{put('alerts',uid(),{sup:o.sup,type:'autre',msg:o.msg,sev:'mid',status:'envoyee',sentAt:Date.now()});toast('Message enregistré. Ouvrez WhatsApp depuis la liste pour l’envoyer aussi.')});
 });
@@ -1672,9 +1769,9 @@ function demo(){
     P('reports',d+'_'+id,{date:d,sup:id,values:vv,dfa:9-(j%3),pos:8+(j*5+i)%9,faits:j%4===0?'Bonne affluence au marché, forte demande de forfaits.':'',diff:i===2&&j%3===0?'Deux DFA absents, réseau instable dans une partie de la zone.':'',demain:'',late:j%6===5,sentAt:Date.now()})});
    const qty=q<3?sold:sold+[260,410,70][i%3];ent+=qty;P('stock','r'+q+i,{date:mm+'-01',sup:id,type:'remise',qty,note:'Lot du mois (exemple)'})});
   for(let n=0;n<5;n++)P('dfas','d'+i+n,{sup:id,name:NOMS[(i*5+n)%12]+' (exemple)',phone:'019'+i+pad(n*11)+'000'+n,code:'DFA-'+(s.zone||'').slice(0,3).toUpperCase()+'-0'+(n+1),chan:n===3?'POS':'DFA',b:n===4?{m:1}:{m:1,c:1,t:1},ov:{},since:m+'-01'});
-  if(i<2)P('plans','h'+i,{level:'hebdo',sup:id,week:monday(t),month:monday(t).slice(0,7),title:'Plan de la semaine du '+fdate(monday(t)),cible:'SIM : 220, comptes : 170, réactivations MoMo : 80',actions:'Lundi et mardi : marchés. Mercredi : gares routières. Jeudi et vendredi : porte-à-porte.',status:'encours'})});
+  if(i<2)P('plans','h'+i,{level:'hebdo',sup:id,week:monday(t),month:monday(t).slice(0,7),title:'Plan de la semaine du '+fdate(monday(t)),cible:'SIM : 220, comptes : 170, réactivations MoMo : 80',actions:'Lundi et mardi : marchés. Mercredi : gares routières. Jeudi et vendredi : porte-à-porte.',status:'encours',steps:[['Marchés',0,1,'Binôme 1'],['Gares routières',2,2,'Binôme 2'],['Porte-à-porte',3,4,'Toute l’équipe']].map(([t0,a,z,who])=>{const q=addDays(monday(t),a),e=addDays(monday(t),z);return{t:t0,who,start:q,end:e,status:e<t?'fait':q<=t?'encours':'afaire'}})})});
  P('stock','e',{date:M[0]+'-01',type:'entree',qty:ent+800,note:'Dotation (exemple)'});
- P('plans','p1',{level:'strat',month:m,kpi:'momo',title:'Relancer les réactivations Mobile Money',sup:'',actions:'Cibler marchés et gares routières le week-end. Binômes de DFA sur les points chauds. Point quotidien à 13 h.',due:addDays(t,10),status:'encours'});
+ P('plans','p1',{level:'strat',month:m,kpi:'momo',title:'Relancer les réactivations Mobile Money',sup:'',actions:'Cibler marchés et gares routières le week-end. Binômes de DFA sur les points chauds. Point quotidien à 13 h.',start:addDays(t,-6),steps:[{t:'Lister les points chauds',who:'RA',start:addDays(t,-6),end:addDays(t,-4),status:'fait'},{t:'Former les binômes de DFA',who:'Superviseurs',start:addDays(t,-3),end:addDays(t,-1),status:'encours'},{t:'Tournées du week-end',who:'Binômes',start:addDays(t,1),end:addDays(t,9),status:'afaire'}],due:addDays(t,10),status:'encours'});
  if(ss[0])P('plans','s1',{level:'special',sup:ss[0].id,skind:'Bar raid',title:'Bar raid',date:addDays(t,2),time:'18:30',lieu:'Maquis du centre-ville',dfa:4,kpi:'f600',cible:'60 forfaits 600',actions:'Tournée de 5 maquis, kit de démonstration MoMo App.',status:'afaire',month:addDays(t,2).slice(0,7)});
  if(ss.length>=3)P('meetings','m1',{date:addDays(t,-1),type:'appel',title:'Point du soir des superviseurs',from:'19:00',to:'19:40',src:'(exemple)',created:Date.now(),
   res:{titre:'Point du soir des superviseurs',resume:'Le RA a fait le point sur l’atteinte du mois, avec un retard sur les réactivations Mobile Money. Savalou signale une rupture de SIM dans deux points de vente. Dassa a deux DFA absents cette semaine. L’équipe valide une opération au marché samedi et un bar raid jeudi soir.',points:['Atteinte du mois par indicateur','Retard sur les réactivations Mobile Money','Stock de SIM à Savalou','Absences de DFA à Dassa'],decisions:['Opération marché samedi de 8 h à 14 h','Bar raid jeudi soir dans les maquis du centre','Point quotidien à 13 h jusqu’à la fin du mois'],chiffres:[],a_suivre:['Résultats du bar raid','Réapprovisionnement de Savalou']},
