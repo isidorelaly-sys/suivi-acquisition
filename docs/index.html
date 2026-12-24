@@ -360,7 +360,7 @@ dialog:not(.more) form>h2{background:radial-gradient(120% 260% at 80% -60%,#1f9a
 .mkd{text-align:center;display:grid}.mkd span{font-size:14px;color:var(--mut)}.mkd b{font-size:28px;line-height:1.1}.mkd em{font-style:normal;font-size:12px;font-weight:600;color:light-dark(#0b7a3b,#5fd894)}
 .mkn{display:flex;align-items:center;gap:10px;margin:14px 0}.mkn h2{flex:1;margin:0;justify-content:center;text-align:center}.mkn h2::before{display:none!important}.mkn .btn{min-width:46px;font-size:22px;padding:4px 12px}
 .mkm{list-style:none;margin:0;padding:4px 14px;background:var(--card);border-radius:16px;box-shadow:var(--shd,0 1px 6px rgba(5,42,23,.08))}.mkm li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.mkm li:last-child{border:0}.mkm.ed li{grid-template-columns:minmax(0,1fr) auto}.mkm small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}.mkm p{margin:0;display:flex;flex-wrap:wrap;gap:6px}.mkm p span{min-width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:light-dark(#e2f3e8,#17402a);font-weight:600}.mkm p .old{opacity:.6}.mkm p .now{background:var(--g);color:var(--on)}
-.mkx summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}.hd>.mk{grid-column:1/-1}
+.mkx summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}#clk{display:block;font-size:14px;line-height:1.35;font-weight:600;font-variant-numeric:tabular-nums}@media(max-width:860px){#clk{color:#ffe27a}}.hd>.mk{grid-column:1/-1}
 @media(max-width:600px){.mkw li{grid-template-columns:62px minmax(0,1fr)}.mkw li>.btn{grid-column:2;justify-self:start}.mkm li{grid-template-columns:minmax(0,1fr);gap:8px}.mkd em{font-size:11px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -369,7 +369,7 @@ dialog:not(.more) form>h2{background:radial-gradient(120% 260% at 80% -60%,#1f9a
 <div id="banner"></div>
 <div class="app">
  <nav id="nav"><div class="brand"><span id="blogo"><i></i></span><span id="bname">Suivi acquisition</span></div><div id="prof" aria-hidden="true"><span></span><strong id="pn"></strong><small id="pr"></small></div><div class="who" id="who"></div><div id="nlinks" style="display:contents"></div><div class="foot" id="sync">Connexion…</div></nav>
- <main><div class="top"><span id="mlogo"></span><span id="vi" aria-hidden="true"></span><div class="tt"><h2 id="vt">Chargement…</h2><small id="vs"></small></div><div id="tops"></div><span id="topx"></span></div><div id="view"><p class="wrap empty">Chargement des données…</p></div></main>
+ <main><div class="top"><span id="mlogo"></span><span id="vi" aria-hidden="true"></span><div class="tt"><h2 id="vt">Chargement…</h2><small id="vs"></small><time id="clk"></time></div><div id="tops"></div><span id="topx"></span></div><div id="view"><p class="wrap empty">Chargement des données…</p></div></main>
 </div>
 <dialog id="dlg"><form id="frm"></form></dialog>
 <dialog id="more" class="more" aria-label="Autres rubriques"><div id="mlinks"></div><button class="btn sec" id="mclose">Fermer</button></dialog>
@@ -1743,6 +1743,8 @@ const NAV={ra:[['tableau','Tableau de bord'],['todo','À traiter'],['rapports','
 const NSH={dfa:'Mes DFA',todo:'À traiter',tableau:'Accueil',rapports:'Rapports',hebdo:'Affiches',rapport:'Rapport',plans:'Plans',alertes:'Alertes'};
 const ICO={marches:'M4 10l1.500-6h13L20 10M4 10a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0 2.700 2.700 0 0 0 5.300 0M6 13v7h12v-7M10 20v-4h4v4',todo:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',evolution:'M4 18l5-6 4 3 7-9M15 6h5v5',tableau:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',rapports:'M6 3h9l4 4v14H6zM9 12h7M9 16h5',rapport:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',hebdo:'M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4M15.500 8.500h.01',objectifs:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',plans:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',reunions:'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5',dfa:'M9 5a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM3 20c0-4 3-5 6-5s6 1 6 5M16 5.500a3.200 3.200 0 0 1 0 6M18 15.500c2 .6 3 2 3 4.500',exports:'M12 4v11M8 11l4 4 4-4M4 20h16',stock:'M6 3h8l4 4v14H6zM9 12h6v6H9z',alertes:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',equipe:'M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5 20v-6h14v6M12 10v4',plus:'M5 12h.01M12 12h.01M19 12h.01'};
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]||''}"${k==='plus'?' stroke-width="3.500"':''}/></svg>`;
+/* date et heure du moment, en haut de chaque page */
+function clock(){const n=new Date(),t=n.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/ 1 /,' 1er ').replace(/^./,q=>q.toUpperCase())+', '+hmNow(),e=$('clk');if(e.textContent!==t){e.textContent=t;e.dateTime=today()+'T'+hmNow()}}
 function render(fromWrite){
  const ae=document.activeElement;
  if(!fromWrite&&ae&&$('view').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)){dirty=true;return}
@@ -1766,7 +1768,7 @@ function render(fromWrite){
  const nm=role==='ra'?C().raName:S.sups[mySup]?.name,hr=new Date().getHours();$('vt').textContent=view==='tableau'?(hr>=5&&hr<18?'Bonjour':'Bonsoir')+(nm?' '+nm:''):nav.find(n=>n[0]===view)[1];
  $('topx').innerHTML=`<button class="rb" id="mode" aria-label="${isDark()?'Passer en mode clair':'Passer en mode sombre'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${isDark()?'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19':'M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z'}"/></svg></button>`;
  $('vi').innerHTML=ico(view);$('prof').firstElementChild.innerHTML=hi(HIC.user);$('pn').textContent=nm||(role==='ra'?'Responsable':sname(mySup));$('pr').textContent=role==='ra'?'Responsable Acquisition':'Superviseur, '+sname(mySup);
- $('vs').textContent=view==='tableau'?(role==='sup'?sname(mySup)+', ':'')+fmonth(role==='ra'?F.dm||month():month()).replace(/^./,q=>role==='sup'?q:q.toUpperCase()):role==='sup'?'Zone '+sname(mySup):'Zone '+C().zone;
+ $('vs').textContent='Zone '+(role==='sup'?sname(mySup):C().zone);clock();
  $('topx').insertAdjacentHTML('afterbegin',`<a class="bell" href="#alertes" aria-label="Alertes : ${nal}">${ico('alertes')}${nal?`<b>${nal}</b>`:''}</a>${isOwner?'':`<button class="av" id="avm" aria-label="Mon compte">${hi(HIC.user)}</button>`}`);
  if(isOwner)$('topx').querySelector('.bell').insertAdjacentHTML('afterend',`<span class="av">${hi(HIC.user)}<select id="as" aria-label="Changer de version"><option value="">${innerWidth>860?'Version RA':'RA'}</option>${sups().map(s=>`<option value="${esc(s.id)}"${preview===s.id?' selected':''}>${innerWidth>860?s.self?'Ma zone : ':'Voir comme ':''}${esc(s.zone)}</option>`).join('')}</select></span>`);
  const fn=V[role+'_'+view]||V[view];const y=scrollY;$('tops').replaceChildren();$('view').innerHTML=fn();if(innerWidth>1180){const f=$('view').querySelector('.bi>.slic');if(f)$('tops').append(f)}drawViz();scrollTo(0,y);$('tip').style.display='none';repCount();if(fid&&fromWrite)$(fid)?.focus({preventScroll:true});
@@ -1993,7 +1995,7 @@ function demo(){
 function undemo(){if(!demoOn)return;demoOn=false;BASE=REAL;REAL=null;preview='';F={};$('banner').innerHTML='';if(db)rebuild();resolve();show();render(true);toast('Vos vraies données sont de retour')}
 
 go();boot();
-setInterval(()=>{if(role!=='loading')render()},60000);
+setInterval(()=>{if(role!=='loading')render()},60000);setInterval(clock,1000);
 }
 </script>
 </body>
