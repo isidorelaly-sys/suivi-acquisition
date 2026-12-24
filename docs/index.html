@@ -250,6 +250,7 @@ nav a svg{width:22px;height:22px}
 .cv .tr{background:var(--mist);border-radius:3px}.cv .tr .neg,.cv .tr .pos{left:0;right:auto;top:0;bottom:0;border-radius:3px}.cv .tr .pos{background:light-dark(#5c5f66,#a3a6ad)}
 .sh .tr{background:var(--mist);border-radius:3px}.sh li{grid-template-columns:104px minmax(0,1fr) 46px}.sh .tr .neg,.sh .tr .pos{left:0;right:auto;top:0;bottom:0;border-radius:3px}.sh .tr em{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}.tk{width:3px;height:15px;background:var(--ink);border-radius:2px}
 .ipl{list-style:none;margin:0;padding:0}.ipl li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}.bt{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.bt i{font-style:normal;font-size:13px;font-weight:600;padding:2px 9px;border-radius:6px;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);text-decoration:line-through;opacity:.75}.bt i.on{background:var(--okb);color:var(--okt);box-shadow:none;text-decoration:none;opacity:1}td .bt{margin:0;flex-wrap:nowrap}small.isz{color:var(--amb);margin-top:7px;line-height:1.45}.rad2{border:0;margin:0;padding:0;display:grid;gap:4px}.rad2 label{display:flex;gap:10px;align-items:center;min-height:44px}.rad2 input{width:20px;height:20px;min-height:0}
+.dfi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:8px 0 4px}.dfi dt{color:var(--mut);font-size:14px;line-height:24px}.dfi dd{margin:0;overflow-wrap:anywhere}.more2{border-top:1px solid var(--line);padding-top:4px}.more2 summary{color:var(--gd)}.more2>summary::before{flex:none}.more2 .fld{margin-top:12px}
 .dfl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.dfl li{background:var(--card);border-radius:12px;padding:14px 16px}.dfh{display:flex;justify-content:space-between;gap:10px;align-items:start}.dfh strong{font-size:17px;font-weight:600;line-height:1.3}.dfl p{margin:3px 0;font-size:16px}
 .dfa{display:flex;gap:8px;flex-wrap:wrap}.dfl .dfa{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.dfl .dfa .btn{flex:1 1 auto;white-space:nowrap}td .dfa{flex-wrap:nowrap}td .dfa .btn{white-space:nowrap}.cfl li{align-items:center}.cfl li div{flex:1 1 200px}
 .gtools{align-items:center}.gnav{display:flex;align-items:center;gap:8px}.gnav strong{min-width:150px;text-align:center}.gnav .btn{width:44px;padding:0;font-size:22px}
@@ -568,7 +569,7 @@ function modal(title,fields,v,onSave,opts={}){
   else inp=`<input id="m_${k}" type="${t}" value="${val}"${r}${t==='number'?' inputmode="numeric" step="1"':''}>`;
   return`<label class="fld">${esc(l)}${req?' *':''}${inp}</label>`;
  };
- $('frm').innerHTML=`<h2>${esc(title)}</h2>${opts.intro?`<p class="meta" style="margin:0">${esc(opts.intro)}</p>`:''}${fields.map(fh).join('')}<div class="dacts">${opts.onDelete?'<button type="button" class="btn dang" id="mdel">Supprimer</button>':''}<button type="button" class="btn sec" id="mno">Annuler</button><button class="btn" type="submit">${esc(opts.ok||'Enregistrer')}</button></div>`;
+ $('frm').innerHTML=`<h2>${esc(title)}</h2>${opts.intro?`<p class="meta" style="margin:0">${esc(opts.intro)}</p>`:''}${opts.main?fields.slice(0,opts.main).map(fh).join('')+`<details class="more2"${opts.open?' open':''}><summary>${esc(opts.moreL)}</summary>${fields.slice(opts.main).map(fh).join('')}</details>`:fields.map(fh).join('')}<div class="dacts">${opts.onDelete?'<button type="button" class="btn dang" id="mdel">Supprimer</button>':''}<button type="button" class="btn sec" id="mno">Annuler</button><button class="btn" type="submit">${esc(opts.ok||'Enregistrer')}</button></div>`;
  $('frm').onsubmit=e=>{e.preventDefault();const o={};for(const[k,,t]of fields){const x=$('m_'+k).value.trim();o[k]=t==='number'?(x===''?'':+x):x}$('dlg').close();onSave(o)};
  $('mno').onclick=()=>$('dlg').close();
  if(opts.onDelete)$('mdel').onclick=()=>{$('dlg').close();confirmBox(opts.delMsg||'Supprimer définitivement ?',opts.onDelete)};
@@ -1222,8 +1223,8 @@ V.dfa=()=>{
  return`<div class="wrap"><div class="tools"><button class="btn" id="dadd">+ Ajouter un DFA</button><button class="btn sec" id="dimp">Importer un fichier</button><input id="dq" type="search" placeholder="Nom, username, numéro…" value="${esc(F.dq||'')}" aria-label="Rechercher un DFA" style="flex:1 1 200px">${ra?supSel('dsup',sf,true):''}</div>
  <div class="chips" style="margin-bottom:10px">${[['','Toutes'],['m','Mensuelle'],['c','Cashback'],['t','Tracking'],['fix','À corriger']].map(([k,l])=>`<button data-dbs="${k}" class="${tb===k?'on':''}" aria-pressed="${tb===k}">${l} (${pick(k).length})</button>`).join('')}</div>
  <p class="meta" style="margin:0 0 14px">${b?`Vous êtes dans la base ${BN[b].toLowerCase()} : vos modifications ne changent que cette base.`:'Vos modifications s’appliquent à toutes les bases de l’agent. Choisissez une base pour ne changer qu’elle.'}</p>
- ${!a.length?none:innerWidth<=860?`<ul class="dfl">${a.map(x=>`<li><div class="dfh"><strong>${v(x,'name')}</strong><span class="pill off">${v(x,'chan')||'DFA'}</span></div><p>${v(x,'phone')}${wa(x)}</p><small>${[esc(x.code),val(x,b,'mpos')?'MPOS '+v(x,'mpos'):'',ra?esc(sname(x.sup)):''].filter(Boolean).join(', ')}</small>${tags(x)}${iss(x)}<div class="dfa">${acts(x)}</div></li>`).join('')}</ul>`
-  :`<div class="scroll"><table><thead><tr><th>Agent</th>${ra?'<th>Zone</th>':''}<th>Canal</th><th>N° MoMo</th><th>N° MPOS</th><th>Bases</th><th></th></tr></thead><tbody>${a.map(x=>`<tr><td><strong>${v(x,'name')}</strong><small>${esc(x.code)}</small>${iss(x)}</td>${ra?`<td>${esc(sname(x.sup))}</td>`:''}<td>${v(x,'chan')||'DFA'}</td><td style="white-space:nowrap">${v(x,'phone')}<small>${wa(x)}</small></td><td style="white-space:nowrap">${v(x,'mpos')}</td><td>${tags(x)}</td><td><div class="dfa">${acts(x)}</div></td></tr>`).join('')}</tbody></table></div>`}
+ ${!a.length?none:innerWidth<=860?`<ul class="dfl">${a.map(x=>`<li><div class="dfh"><strong>${v(x,'name')}</strong><span class="pill off">${v(x,'chan')||'DFA'}</span></div><dl class="dfi"><dt>Username</dt><dd><strong>${esc(x.code)||'à compléter'}</strong></dd><dt>N° MoMo</dt><dd>${v(x,'phone')}${wa(x)}</dd><dt>N° MPOS</dt><dd>${v(x,'mpos')||'aucun'}</dd>${ra?`<dt>Zone</dt><dd>${esc(sname(x.sup))}</dd>`:''}</dl>${tags(x)}${iss(x)}<div class="dfa">${acts(x)}</div></li>`).join('')}</ul>`
+  :`<div class="scroll"><table><thead><tr><th>Agent</th><th>Username</th>${ra?'<th>Zone</th>':''}<th>Canal</th><th>N° MoMo</th><th>N° MPOS</th><th>Bases</th><th></th></tr></thead><tbody>${a.map(x=>`<tr><td><strong>${v(x,'name')}</strong>${iss(x)}</td><td style="overflow-wrap:anywhere">${esc(x.code)}</td>${ra?`<td>${esc(sname(x.sup))}</td>`:''}<td>${v(x,'chan')||'DFA'}</td><td style="white-space:nowrap">${v(x,'phone')}<small>${wa(x)}</small></td><td style="white-space:nowrap">${v(x,'mpos')}</td><td>${tags(x)}</td><td><div class="dfa">${acts(x)}</div></td></tr>`).join('')}</tbody></table></div>`}
  ${all.length>N?`<p style="margin-top:12px"><button class="btn sec" id="dmore">Afficher ${Math.min(40,all.length-N)} de plus sur ${all.length-N}</button></p>`:''}
  ${ra?'':`<section class="card" style="margin-top:18px"><h2>Mes bases avant extraction</h2><p class="meta">Vérifiez chaque base, corrigez ce qui est signalé, puis confirmez.</p><ul class="list cfl">${cf('hebdo',tue,'Cashback et tracking')}${cf('globale',g21,'Base mensuelle')}</ul></section>`}
  <p style="margin-top:16px"><button class="btn sec" id="dcsv">Copier la liste</button></p></div>`;
@@ -1249,6 +1250,7 @@ function readRows(rows,sup,bs){
    return{z:(role==='ra'&&z&&sups().find(q=>norm(q.zone)===norm(z)))||BASE.sups[sup]||{id:sup},raw:r,x}});
  }
  const pool=Object.values(BASE.dfas),byC=new Map(),byP=new Map(),seen=new Set();for(const x of pool){if(x.code&&!byC.has(x.code.toLowerCase()))byC.set(x.code.toLowerCase(),x);for(const q of BK)if(okT(val(x,q,'phone')))byP.set(val(x,q,'phone'),x)}
+ for(const x of pool)for(const h of x.uh||[]){const c=h.code.toLowerCase();if(!byC.has(c))byC.set(c,x)}
  for(const{z,raw,x}of L){
   x.name=x.name.replace(/^\d{1,4}\s*[.)-]\s*/,'').trim();
   if(!x.name||!(R.off?x.phone:okT(x.phone))){R.bad.push(raw.filter(c=>sq(c)).slice(0,4).join(' '));continue}
@@ -1296,21 +1298,28 @@ function dfaNum(x){
  },{intro:`Numéro actuel : ${val(x,b,'phone')||'aucun'}. ${b?'Seule la base '+BN[b].toLowerCase()+' change.':'Le nouveau numéro s’applique à toutes ses bases.'}`});
 }
 function dfaForm(x){
- const ra=role==='ra',b=x&&BK.includes(F.db)?F.db:'',f=[['name','Nom et prénom','text',0,1],['phone','Numéro MoMo','tel',0,1]];
+ const ra=role==='ra',b=x&&BK.includes(F.db)?F.db:'';
+ const f=[['code',x?'Username':'Username (vide : Prénom.Nom)','text',0,x?1:0],['nom','Nom','text',0,1],['pre','Prénom','text'],['phone','Numéro MoMo','tel',0,1],['mpos','Numéro MPOS','tel']],main=f.length;
  if(ra&&!b)f.push(['sup','Superviseur','select',supOpts(),1]);
- if(!b)f.push(['code','Username (Prénom.Nom)','text']);
- f.push(['chan','Canal','select',[['DFA','DFA'],['POS','POS']]],['mpos','Numéro MPOS','tel'],['r1','Réactivation, numéro 1','tel'],['r2','Réactivation, numéro 2','tel'],['i1','IMEI 1 (15 chiffres)','text'],['i2','IMEI 2 (15 chiffres)','text']);
+ f.push(['chan','Canal','select',[['DFA','DFA'],['POS','POS']]],['r1','Réactivation, numéro 1','tel'],['r2','Réactivation, numéro 2','tel'],['i1','IMEI 1 (15 chiffres)','text'],['i2','IMEI 2 (15 chiffres)','text']);
  if(!b)for(const q of BK)f.push(['b_'+q,'Dans la base '+BN[q].toLowerCase()+' ?','select',[['1','Oui'],['','Non']]]);
  const v0=x?Object.fromEntries([...FV,'code','sup'].map(k=>[k,val(x,b,k)])):{chan:'DFA',sup:F.dsup||sups()[0]?.id};for(const q of BK)v0['b_'+q]=!x||inB(x,q)?'1':'';
+ const w=sq(v0.name).split(' ');v0.nom=w[0]||'';v0.pre=w.slice(1).join(' ');
  modal(x?(b?'Modifier dans la base '+BN[b].toLowerCase():'Modifier le DFA'):'Nouveau DFA',f,v0,o=>{
-  const c={name:sq(o.name),phone:okT(telN(o.phone))?telN(o.phone):dig(o.phone),chan:o.chan,mpos:o.mpos?(okT(telN(o.mpos))?telN(o.mpos):dig(o.mpos)):'',i1:dig(o.i1),i2:dig(o.i2)};c.r1=o.r1?telN(o.r1):c.phone;c.r2=o.r2?telN(o.r2):c.phone;
+  const c={name:sq(o.nom+' '+o.pre),phone:okT(telN(o.phone))?telN(o.phone):dig(o.phone),chan:o.chan,mpos:o.mpos?(okT(telN(o.mpos))?telN(o.mpos):dig(o.mpos)):'',i1:dig(o.i1),i2:dig(o.i2)},code=sq(o.code);c.r1=o.r1?telN(o.r1):c.phone;c.r2=o.r2?telN(o.r2):c.phone;
   if(x)for(const k of['r1','r2'])if(o[k]===v0[k]&&v0[k]===v0.phone)c[k]=c.phone;
   const B=b?null:Object.fromEntries(BK.filter(q=>o['b_'+q]).map(q=>[q,1]));if(B&&!Object.keys(B).length)return toast('Choisissez au moins une base.');
-  if(!x){put('dfas',uid(),{...c,code:sq(o.code)||mkUser(c.name),sup:ra?o.sup:mySup,b:B,ov:{},since:today()});return toast('DFA ajouté')}
-  const ch=Object.fromEntries(Object.entries(c).filter(([k,w])=>w!==String(v0[k]??'')));let n=setVals(x,b,ch);
-  if(B){n.b=B;n.code=sq(o.code)||x.code;if(ra)n.sup=o.sup;n=strip(n)}if('phone'in ch)n.hist=[...(x.hist||[]),{phone:v0.phone,until:today(),...(b?{b}:{})}];
+  if(!x){put('dfas',uid(),{...c,code:code||mkUser(c.name),sup:ra?o.sup:mySup,b:B,ov:{},since:today()});return toast('DFA ajouté')}
+  const ch=Object.fromEntries(Object.entries(c).filter(([k,w])=>w!==(k==='name'?sq(v0.name):String(v0[k]??''))));let n=setVals(x,b,ch);
+  if(code&&code!==x.code){n.code=code;if(x.code)n.uh=[...(x.uh||[]),{code:x.code,until:today()}]}
+  if(B){n.b=B;if(ra)n.sup=o.sup;n=strip(n)}if('phone'in ch)n.hist=[...(x.hist||[]),{phone:v0.phone,until:today(),...(b?{b}:{})}];
   put('dfas',x.id,n);toast('DFA mis à jour');
- },{intro:[b?'Les autres bases ne changent pas.':'',x?.hist?.length?'Anciens numéros : '+x.hist.map(h=>h.phone+' (jusqu’au '+fday(h.until)+')').join(', '):''].filter(Boolean).join(' ')});
+ },{main,open:!x,moreL:b?'Autres informations : canal, réactivation, IMEI':'Autres informations : canal, réactivation, IMEI, bases',intro:[b?'Seule la base '+BN[b].toLowerCase()+' change, sauf le username, qui est le même partout.':'',x?.uh?.length?'Anciens usernames : '+x.uh.map(h=>h.code+' (jusqu’au '+fday(h.until)+')').join(', ')+'.':'',x?.hist?.length?'Anciens numéros : '+x.hist.map(h=>h.phone+' (jusqu’au '+fday(h.until)+')').join(', ')+'.':''].filter(Boolean).join(' ')});
+ /* repères pendant la saisie, sans bloquer */
+ const hint=(id,t)=>{const l=$(id).closest('label');let e=l.querySelector('small');if(!e){e=document.createElement('small');e.className='isz';e.setAttribute('aria-live','polite');l.appendChild(e)}e.textContent=t};
+ $('m_code').autocapitalize='off';$('m_code').autocomplete='off';$('m_code').spellcheck=false;
+ $('m_code').oninput=()=>{const c=sq($('m_code').value).toLowerCase(),y=c&&Object.values(S.dfas).find(q=>q.id!==x?.id&&(q.code||'').toLowerCase()===c);hint('m_code',y?'Déjà utilisé par '+y.name+'.':/\s/.test(c)?'Un username ne contient pas d’espace.':'')};
+ for(const k of['phone','mpos'])$('m_'+k).onchange=()=>{const v=$('m_'+k).value.trim();hint('m_'+k,v&&!okT(telN(v))?'Il faut 10 chiffres commençant par 01.':'')};
 }
 /* ---------- exports au format officiel ---------- */
 const BASES={cashback:{k:'c',l:'Base cashback',when:'hebdo'},tracking:{k:'t',l:'Base tracking',when:'hebdo'},globale:{k:'m',l:'Base mensuelle',when:'globale'}};
