@@ -1582,7 +1582,10 @@ document.addEventListener('click',async e=>{
  if(el.id==='expo'){const o={};for(const c of COLS)if(c!=='links')o[c]=BASE[c];return copy('ACQ1'+JSON.stringify(o),'Données copiées')}
  if(el.id==='imp')return modal('Importer des données',[['j','Collez le texte copié','textarea',0,1]],{},async o=>{
   let x;try{if(!o.j.startsWith('ACQ1'))throw 0;x=JSON.parse(o.j.slice(4))}catch(e){return toast('Ce texte n’est pas complet. Recopiez vos données et réessayez.')}
-  let n=0;for(const c of COLS)if(c!=='links')for(const[id,v]of Object.entries(x[c]||{})){await put(c,id,v);n++}toast(n+' éléments importés')},{ok:'Importer'});
+  const L=[];for(const c of COLS)if(c!=='links')for(const[id,v]of Object.entries(x[c]||{}))L.push([c,id,v]);let n=0,ko=0;
+  if(!db){for(const[c,id,v]of L)await put(c,id,v);return toast(L.length+' éléments importés')}
+  for(let i=0;i<L.length;i+=25){toast(`Import en cours : ${n} sur ${L.length}. Gardez cette page ouverte.`);await Promise.all(L.slice(i,i+25).map(([c,id,v])=>db.doc(home(c,id,v)).set(bare(v)).then(()=>n++,()=>ko++)))}
+  toast(ko?`${n} éléments importés, ${ko} refusés. Relancez l’import.`:n+' éléments importés, c’est terminé')},{ok:'Importer'});
  if(d.pmode){F.pmode=d.pmode;F.hw='';return render(true)}
  if(d.hwk){F.hw=d.hwk>today()?today():d.hwk;return render(true)}
  if(d.wsent){const k='week_'+d.wsent;put('cfg',k,{sentAt:S.cfg[k]?.sentAt?0:Date.now()});return toast(S.cfg[k]?.sentAt?'Envoi noté':'Envoi annulé')}
