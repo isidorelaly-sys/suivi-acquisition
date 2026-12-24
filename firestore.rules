@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Le responsable : son compte Google, adresse vérifiée
+    function ra() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'ADRESSE_GMAIL_DU_RA';
+    }
+    function moi(u) { return request.auth != null && request.auth.uid == u; }
+    function relie(u) { return exists(/databases/$(db)/documents/links/$(u)); }
+
+    // Tout est fermé, sauf pour le responsable
+    match /{document=**} { allow read, write: if ra(); }
+
+    // Demande d'accès d'un superviseur : son code, rien d'autre
+    match /desk/{u} {
+      allow read, delete: if moi(u);
+      allow create, update: if moi(u) && request.resource.data.keys().hasOnly(['code', 'at'])
+        && request.resource.data.code is string && request.resource.data.code.size() == 6;
+    }
+    // Ce que le superviseur saisit, une fois son compte relié
+    match /desk/{u}/d/{k} { allow read: if moi(u); allow write: if moi(u) && relie(u); }
+    // Ce que le responsable lui transmet : lecture seule
+    match /feed/{u}/d/{k} { allow read: if moi(u); }
+  }
+}
